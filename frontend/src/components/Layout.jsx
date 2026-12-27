@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { BarChart3, Files, FlaskConical, LayoutDashboard, Menu, Upload, X } from "lucide-react";
+import { BarChart3, ChevronsLeft, ChevronsRight, Files, FlaskConical, LayoutDashboard, Menu, Upload, X } from "lucide-react";
 import { api } from "../services/api";
 
 const links = [
@@ -25,6 +25,7 @@ function Brand() {
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [connection, setConnection] = useState("checking");
   useEffect(() => {
     api.health().then(() => setConnection("connected")).catch(() => setConnection("offline"));
@@ -42,12 +43,15 @@ export default function Layout() {
   );
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${collapsed ? "sidebar-collapsed" : ""}`}>
       <aside className="sidebar">
         <Brand />{nav}
         <div className={`connection ${connection}`}><span />{connection === "connected" ? "Backend connected" : connection === "offline" ? "Backend offline" : "Checking backend"}</div>
+        <button className="collapse-toggle" onClick={() => setCollapsed((value) => !value)} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
+          {collapsed ? <ChevronsRight /> : <ChevronsLeft />}
+        </button>
       </aside>
-      {open && <div className="mobile-panel"><div className="flex justify-between"><Brand /><button onClick={() => setOpen(false)} aria-label="Close menu"><X /></button></div>{nav}<button className="text-left mt-6 text-sm" onClick={() => setOpen(false)}>Close</button></div>}
+      {open && <div className="mobile-panel" role="dialog" aria-modal="true"><div className="flex justify-between"><Brand /><button onClick={() => setOpen(false)} aria-label="Close menu"><X /></button></div>{nav}<button className="text-left mt-6 text-sm" onClick={() => setOpen(false)}>Close</button></div>}
       <main className="main-content">
         <header className="mobile-header"><button onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></button><Brand /></header>
         <Outlet />
