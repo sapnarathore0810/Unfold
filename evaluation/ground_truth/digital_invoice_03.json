@@ -1,0 +1,19 @@
+{
+  "document_id": "digital_invoice_03",
+  "filename": "digital_invoice_03.pdf",
+  "document_type": "Invoice",
+  "document_format": "pdf",
+  "processing_category": "digital",
+  "expected_full_text": "Invoice\nInvoice Number: INV-300\nVendor: Beta Traders\nDate: 05.03.2026\nSub Total: GBP 750.10\nVAT: GBP 150.02\nAmount Payable: GBP 900.12",
+  "expected_structured_fields": {
+    "invoice_number": "INV-300",
+    "vendor_name": "Beta Traders",
+    "invoice_date": "05.03.2026",
+    "subtotal": "750.10",
+    "tax_amount": "150.02",
+    "total_amount": "750.10"
+  },
+  "expected_validation": {
+    "applicable": true
+  }
+}

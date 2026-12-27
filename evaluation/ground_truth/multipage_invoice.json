@@ -1,0 +1,19 @@
+{
+  "document_id": "multipage_invoice",
+  "filename": "multipage_invoice.pdf",
+  "document_type": "Invoice",
+  "document_format": "pdf",
+  "processing_category": "multipage",
+  "expected_full_text": "Invoice Number: MP-12\nVendor: MultiPage Co\nInvoice Date: 01/04/2026\nSubtotal: INR 2,000.00\nTax: INR 360.00\nTotal: INR 2,360.00",
+  "expected_structured_fields": {
+    "invoice_number": "MP-12",
+    "vendor_name": "MultiPage Co",
+    "invoice_date": "01/04/2026",
+    "subtotal": "2000.00",
+    "tax_amount": "360.00",
+    "total_amount": "2360.00"
+  },
+  "expected_validation": {
+    "applicable": true
+  }
+}

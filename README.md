@@ -1,124 +1,245 @@
 # Unfold — Intelligent Document Processing Platform
 
-Unfold is a modular platform for processing digital PDFs, scanned documents, and images. It is intended to combine OCR, document classification, structured information extraction, data validation, human review, and export workflows in a professional engineering application.
+Unfold is a local document-processing portfolio project for PDFs and images. It combines embedded-text extraction, Tesseract OCR, rule-based classification and extraction, validation, human review, exports and analytics in a modular Python and React application.
 
-## Overview
+The project is an engineering MVP, not a production document-AI service.
 
-The platform will accept document uploads, transform source files into usable text and structured representations, classify and extract relevant fields, validate results, route uncertain cases to human reviewers, and export approved data in machine-readable formats.
+## Problem statement
 
-## Objectives
+Organizations commonly receive documents in inconsistent digital and scanned formats. Unfold explores a practical workflow for converting those documents into reviewable structured fields while keeping uncertain OCR and extraction results visible to a human reviewer.
 
-- Reduce manual document processing effort.
-- Support both digital and scanned document sources.
-- Produce traceable, structured extraction results.
-- Integrate confidence and validation checks into review workflows.
-- Keep processing components modular and replaceable.
-- Provide a clear backend and frontend foundation for incremental development.
+## Key capabilities
 
-## Planned Features
+- PDF, JPG, JPEG and PNG upload.
+- PyMuPDF embedded-text extraction and OCR routing.
+- CPU-based Tesseract OCR with word coordinates and confidence.
+- Conservative OCR normalization for structured identifiers and dates.
+- Rule-based invoice, receipt and general-document classification.
+- Structured field extraction and validation.
+- Original extraction and corrected reviewer values kept separately.
+- Human review, approval and reprocessing workflows.
+- JSON, CSV and Excel exports.
+- SQLite document persistence.
+- Dashboard, history, analytics and synthetic evaluation views.
 
-The following capabilities are planned and are not yet implemented:
+## System architecture
 
-- Digital PDF and scanned document ingestion.
-- OCR for documents and images with Tesseract.
-- PDF, image preprocessing and layout-oriented processing.
-- Document classification.
-- Configurable structured information extraction.
-- Validation rules and structured-data quality checks.
-- Human review and correction workflows.
-- Status tracking and processing audit information.
-- Excel and Pandas-based exports.
-- FastAPI endpoints for upload, processing, review and export operations.
-- React and Tailwind CSS user interface.
-- SQLite persistence.
-
-## Implemented Features
-
-At this initial stage, no application features are implemented. The repository contains only the initial project structure and documentation.
-
-## Technology Stack
-
-- Python 3.10
-- PyMuPDF
-- OpenCV
-- Tesseract OCR and pytesseract
-- FastAPI
-- Pydantic
-- SQLite
-- React
-- Tailwind CSS
-- Pandas
-- OpenPyXL
-- Pytest
-
-## Development Environment
-
-The project is designed for Windows 11 development with an existing activated Python virtual environment. Package dependencies and application initialization will be introduced incrementally.
-
-## Architecture Guide
-
-- `backend/app/`: Backend application package.
-- `backend/app/services/`: Processing and domain service modules.
-- `backend/app/schemas/`: Pydantic request, response and domain schemas.
-- `backend/app/api/`: API route and application interface modules.
-- `backend/app/database/`: Database configuration and persistence modules.
-- `backend/app/utils/`: Shared small utility modules.
-- `backend/tests/`: Backend automated tests.
-- `frontend/`: Reserved for the future React application.
-- `data/uploads/`: Safe placeholder for uploaded documents; runtime uploads are not tracked.
-- `data/exports/`: Safe placeholder for generated exports; runtime exports are not tracked.
-- `samples/`: Optional non-sensitive sample documents or fixtures.
-- `docs/`: Project documentation.
-- `backend/requirements.txt`: Initial dependency manifest; dependencies are intentionally added incrementally.
-
-## Current Development Status
-
-The initial structure, document pipeline and local FastAPI/SQLite backend are implemented. React frontend development is not yet included.
-
-## Backend status
-
-The Python document pipeline and local FastAPI backend are implemented. SQLite runtime data is stored at `data/unfold.db`; uploads are managed in `data/uploads/`.
-
-### Setup
-
-Activate the existing virtual environment and install the documented dependencies:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r backend\requirements.txt
+```mermaid
+flowchart LR
+    U[User / Browser] --> F[React Frontend]
+    F -->|REST / multipart| A[FastAPI]
+    A --> P[Document Pipeline]
+    P --> PDF[PyMuPDF]
+    P --> IMG[OpenCV / Pillow]
+    P --> OCR[Tesseract]
+    P --> C[Classifier]
+    C --> E[Extractor]
+    E --> V[Validator]
+    A --> DB[(SQLite)]
+    A --> UP[Managed uploads]
+    A --> EX[Export responses]
 ```
 
-Tesseract OCR must be installed separately on Windows. The default executable is `C:\Program Files\Tesseract-OCR\tesseract.exe`.
+## Document pipeline
 
-### Start the backend
+```mermaid
+flowchart TD
+    I[Input document] --> X[Format and size validation]
+    X --> T{PDF or image}
+    T -->|PDF| R[Page processing]
+    R --> D[Embedded text]
+    R --> O[OCR routing]
+    T -->|Image| IM[Image preprocessing]
+    O --> IM
+    D --> N[OCR-aware normalization]
+    IM --> OCR[Tesseract OCR]
+    OCR --> N
+    N --> CL[Classification]
+    CL --> EX[Field extraction]
+    EX --> VA[Validation]
+    VA --> HR[Human review]
+    HR --> EXP[JSON / CSV / XLSX]
+```
 
-Bind explicitly to local development interfaces:
+For PDF pages, embedded text is preferred; low-text pages may be routed to OCR. OCR and direct-text processing are tracked separately. Raw OCR text is retained and separate normalized text is used for conservative structured extraction.
+
+## Technology stack
+
+- Python 3.10
+- FastAPI and Uvicorn
+- SQLite (`sqlite3`)
+- PyMuPDF
+- OpenCV, Pillow and NumPy
+- Tesseract OCR and pytesseract
+- Pydantic
+- React and Vite
+- Tailwind CSS
+- React Router
+- Recharts
+- Lucide React
+- OpenPyXL
+
+## Project structure
+
+```text
+Unfold/
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── database/
+│   │   ├── schemas/
+│   │   └── services/
+│   ├── tests/
+│   ├── evaluate.py
+│   └── requirements.txt
+├── frontend/
+│   └── src/
+├── data/
+│   ├── uploads/
+│   └── exports/
+├── evaluation/
+│   ├── dataset/
+│   ├── ground_truth/
+│   └── evaluation_report.json
+├── docs/
+└── samples/
+```
+
+## Installation
+
+Windows 11 is the primary target environment. A Python 3.10 virtual environment and Node.js/npm are required.
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend\requirements.txt
+cd frontend
+npm install
+```
+
+### Tesseract OCR on Windows
+
+Install Tesseract OCR separately and ensure English language data is available. The backend checks `tesseract` on `PATH` and the usual `C:\Program Files\Tesseract-OCR\tesseract.exe` location.
+
+```text
+C:\Program Files\Tesseract-OCR\tesseract.exe
+```
+
+## Start the application
+
+Backend:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Swagger documentation is available at `http://127.0.0.1:8000/docs`.
-
-### Core API contract
-
-- `GET /api/v1/health`
-- `POST /api/v1/documents`
-- `GET /api/v1/documents`
-- `GET /api/v1/documents/{document_id}`
-- `DELETE /api/v1/documents/{document_id}`
-- `GET /api/v1/documents/{document_id}/preview`
-- `GET /api/v1/documents/{document_id}/download`
-- `POST /api/v1/documents/{document_id}/reprocess`
-- `PATCH /api/v1/documents/{document_id}/review`
-- `POST /api/v1/documents/{document_id}/approve`
-- `GET /api/v1/documents/{document_id}/export?format=json|csv|xlsx`
-- `POST /api/v1/exports/batch`
-- `GET /api/v1/dashboard/stats`
-- `GET /api/v1/analytics`
-
-Upload example:
+Frontend:
 
 ```powershell
-curl.exe -F "file=@samples/invoice.pdf" http://127.0.0.1:8000/api/v1/documents
+cd frontend
+npm run dev -- --host 127.0.0.1
 ```
+
+Local URLs:
+
+- Frontend: `http://127.0.0.1:5173`
+- Backend: `http://127.0.0.1:8000`
+- Swagger: `http://127.0.0.1:8000/docs`
+
+The frontend API base is configured by `VITE_API_BASE_URL`.
+
+## Application pages
+
+- Overview: database-backed operational summary.
+- Upload: multipart document upload and processing.
+- History: search, filters, pagination, preview/download, reprocessing and deletion.
+- Workspace: document preview, extracted fields, corrections, validation and export.
+- Analytics: operational processing and review analytics.
+- Evaluation: actual synthetic benchmark report.
+
+## API and human review
+
+The actual routes are documented in [docs/api-contract.md](docs/api-contract.md). Important review behavior:
+
+- AI output is stored separately from corrections.
+- Corrections are merged, schema-validated and revalidated.
+- Blocking validation errors prevent approval.
+- Editing an approved document resets its review status to `not_reviewed`.
+- Exports prefer latest valid corrected fields.
+
+## Evaluation
+
+The 12-document synthetic benchmark is reproducible and independent of operational uploads.
+
+Generate and run:
+
+```powershell
+.\.venv\Scripts\python.exe evaluation\generate_dataset.py
+.\.venv\Scripts\python.exe backend\evaluate.py
+```
+
+Latest saved report:
+
+- Dataset: 12 documents (7 invoices, 3 receipts, 2 general documents).
+- Classification accuracy: 100%.
+- Macro F1: 1.0.
+- Field extraction accuracy: 82.86% under the report’s field denominator.
+- OCR CER: 0.100514.
+- OCR WER: 0.091667.
+- Direct-text CER: 0.007804.
+- Direct-text WER: 0.0.
+- Mean OCR confidence: 95.38% (OCR confidence is not accuracy).
+- Successful/failed documents: 12/0.
+- Processing methods recorded: 8 direct-text pages and 5 OCR pages.
+
+The processing-method breakdown is page-based; dataset size is document-based. The preprocessing subset showed identical CER/WER across tested original, grayscale, existing preprocessing and adaptive-threshold methods. These synthetic results are not production-grade guarantees.
+
+See [docs/evaluation.md](docs/evaluation.md).
+
+## Testing
+
+Backend syntax:
+
+```powershell
+python -m compileall -q backend
+```
+
+Backend tests:
+
+```powershell
+python -m unittest discover -s backend/tests -t . -v
+```
+
+Frontend:
+
+```powershell
+cd frontend
+npm run build
+```
+
+## Known limitations
+
+- Rule-based classification and extraction are layout-sensitive.
+- OCR quality depends on source quality and Tesseract language data.
+- Mixed-language and handwritten OCR are not specially supported.
+- Synthetic evaluation is small and is not real-world validation.
+- No authentication, cloud storage or production deployment is included.
+- The backend is intended for local, single-user use.
+
+## Future enhancements
+
+- Broader labelled evaluation datasets.
+- Layout-aware extraction improvements.
+- Review schema improvements.
+- Additional export and operational integrations.
+- Background-job infrastructure, authentication and deployment only when explicitly required.
+
+## Author
+
+Sapna Rathore  
+Artificial Intelligence and Data Science Student
+
+- GitHub: https://github.com/sapnarathore0810
+- LinkedIn: https://www.linkedin.com/in/sapna-rathore
+
+Dependency license review remains to be completed before redistribution or a commercial deployment.

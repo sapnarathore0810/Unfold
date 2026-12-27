@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .api.routes import create_router
+from .api.evaluation_routes import create_evaluation_router
 from .config import CORS_ORIGINS, DATABASE_PATH, EXPORT_DIR, MAX_UPLOAD_BYTES, UPLOAD_DIR
 from .database.database import Database
 
@@ -39,13 +40,14 @@ def create_app(
         CORSMiddleware,
         allow_origins=cors_origins or CORS_ORIGINS,
         allow_credentials=True,
-        allow_methods=["GET", "POST", "PATCH", "DELETE"],
-        allow_headers=["*"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Accept", "Authorization", "Content-Type", "X-Requested-With"],
     )
     application.include_router(
         create_router(database, upload_path, MAX_UPLOAD_BYTES),
         prefix="/api/v1",
     )
+    application.include_router(create_evaluation_router(), prefix="/api/v1")
     return application
 
 

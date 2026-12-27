@@ -5,8 +5,6 @@ from pathlib import Path
 import time
 from typing import Any
 
-import cv2
-
 from .classifier import classify_document
 from .extractor import extract_document
 from .image_processor import (
@@ -17,6 +15,7 @@ from .image_processor import (
     render_pdf_page,
 )
 from .ocr_engine import OcrUnavailableError, recognize_image
+from .ocr_normalizer import normalize_structured_ocr_text
 from .pdf_processor import PdfProcessingError, process_pdf
 from .validator import validate_document
 
@@ -106,7 +105,7 @@ def process_document(
                     "ocr_confidence": None,
                     "bounding_boxes": [],
                 })
-        combined_text = "\n\n".join(page["text"] for page in page_results)
+        raw_combined_text = "\n\n".join(page["text"] for page in page_results)
 
     elif suffix in SUPPORTED_IMAGE_EXTENSIONS:
         image = load_image(path, max_dimension=max_image_dimension, max_pixels=max_image_pixels)
@@ -137,12 +136,28 @@ def process_document(
             "bounding_boxes": bounding_boxes,
         }]
         pdf_result = {"page_count": 1}
+        raw_combined_text = combined_text
     else:
         raise PdfProcessingError("Unsupported document format. Use PDF, JPG, JPEG or PNG.")
 
-    classification = classify_document(combined_text)
-    extracted = extract_document(classification["document_type"], combined_text)
+    has_ocr = any(page["processing_method"] == "ocr" for page in page_results)
+    if has_ocr:
+        normalized = normalize_structured_ocr_text(raw_combined_text)
+        normalized_text = normalized["normalized_text"]
+        normalization_warnings = normalized["normalization_warnings"]
+        raw_ocr_text = raw_combined_text
+    else:
+        normalized_text = raw_combined_text
+        normalization_warnings = []
+        raw_ocr_text = None
+
+    classification = classify_document(normalized_text)
+    extracted = extract_document(classification["document_type"], normalized_text)
     validation = validate_document(classification["document_type"], extracted)
+    if normalization_warnings:
+        validation["warnings"].extend(normalization_warnings)
+        if validation["status"] == "processed":
+            validation["status"] = "needs_review"
     if "ocr_warning" in locals() and ocr_warning:
         validation["warnings"].extend(ocr_warning)
         if validation["status"] == "processed":
@@ -156,7 +171,10 @@ def process_document(
             "overall_duration_seconds": duration,
             "processing_status": validation["status"],
         },
-        "combined_text": combined_text,
+        "combined_text": raw_combined_text,
+        "raw_ocr_text": raw_ocr_text,
+        "normalized_text": normalized_text,
+        "normalization_warnings": normalization_warnings,
         "pages": page_results,
         "classification": classification,
         "extracted_fields": extracted,

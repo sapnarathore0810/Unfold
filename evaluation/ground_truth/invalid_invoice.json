@@ -1,0 +1,19 @@
+{
+  "document_id": "invalid_invoice",
+  "filename": "invalid_invoice.pdf",
+  "document_type": "Invoice",
+  "document_format": "pdf",
+  "processing_category": "digital",
+  "expected_full_text": "TAX INVOICE\nInvoice Number: BAD-1\nVendor: Inconsistent Ltd\nInvoice Date: 30/04/2026\nSubtotal: INR 100.00\nTax: INR 18.00\nTotal: INR 130.00",
+  "expected_structured_fields": {
+    "invoice_number": "BAD-1",
+    "vendor_name": "Inconsistent Ltd",
+    "invoice_date": "30/04/2026",
+    "subtotal": "100.00",
+    "tax_amount": "18.00",
+    "total_amount": "130.00"
+  },
+  "expected_validation": {
+    "applicable": true
+  }
+}

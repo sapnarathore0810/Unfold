@@ -1,0 +1,19 @@
+{
+  "document_id": "scanned_receipt_01",
+  "filename": "scanned_receipt_01.png",
+  "document_type": "Receipt",
+  "document_format": "png",
+  "processing_category": "ocr",
+  "expected_full_text": "RECEIPT\nMerchant: Green Market\nReceipt Number: R-91\nTransaction Date: 09/05/2026\nSubtotal: INR 500.00\nTax: INR 90.00\nTotal: INR 590.00",
+  "expected_structured_fields": {
+    "merchant_name": "Green Market",
+    "receipt_number": "R-91",
+    "transaction_date": "09/05/2026",
+    "subtotal": "500.00",
+    "tax_amount": "90.00",
+    "total_amount": "590.00"
+  },
+  "expected_validation": {
+    "applicable": true
+  }
+}

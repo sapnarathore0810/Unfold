@@ -1,0 +1,19 @@
+{
+  "document_id": "digital_receipt_02",
+  "filename": "digital_receipt_02.pdf",
+  "document_type": "Receipt",
+  "document_format": "pdf",
+  "processing_category": "digital",
+  "expected_full_text": "Merchant: Metro Store\nReceipt\nReceipt Number: R-88\nDate: 2026-02-14\nSubtotal: INR 300.00\nGST: INR 54.00\nAmount Paid: INR 354.00",
+  "expected_structured_fields": {
+    "merchant_name": "Metro Store",
+    "receipt_number": "R-88",
+    "transaction_date": "2026-02-14",
+    "subtotal": "300.00",
+    "tax_amount": "54.00",
+    "total_amount": "354.00"
+  },
+  "expected_validation": {
+    "applicable": true
+  }
+}

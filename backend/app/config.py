@@ -12,7 +12,8 @@ MAX_UPLOAD_BYTES = int(os.getenv("UNFOLD_MAX_UPLOAD_BYTES", 25 * 1024 * 1024))
 CORS_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
-        "UNFOLD_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+        "UNFOLD_CORS_ORIGINS",
+        "http://127.0.0.1:5173,http://localhost:5173",
     ).split(",")
     if origin.strip()
 ]

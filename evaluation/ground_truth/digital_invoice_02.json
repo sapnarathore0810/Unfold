@@ -1,0 +1,19 @@
+{
+  "document_id": "digital_invoice_02",
+  "filename": "digital_invoice_02.pdf",
+  "document_type": "Invoice",
+  "document_format": "pdf",
+  "processing_category": "digital",
+  "expected_full_text": "Tax Invoice\nInvoice Number: INV-204\nSeller: North Star LLP\nInvoice Date: 2026-11-08\nSubtotal: USD 2,500.00\nTax: USD 250.00\nGrand Total: USD 2,750.00",
+  "expected_structured_fields": {
+    "invoice_number": "INV-204",
+    "vendor_name": "North Star LLP",
+    "invoice_date": "2026-11-08",
+    "subtotal": "2500.00",
+    "tax_amount": "250.00",
+    "total_amount": "2750.00"
+  },
+  "expected_validation": {
+    "applicable": true
+  }
+}

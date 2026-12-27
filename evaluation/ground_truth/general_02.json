@@ -1,0 +1,14 @@
+{
+  "document_id": "general_02",
+  "filename": "general_02.png",
+  "document_type": "General document",
+  "document_format": "png",
+  "processing_category": "ocr",
+  "expected_full_text": "Internal Memorandum\nOperations reviewed the current schedule and requested a status update from the project team.",
+  "expected_structured_fields": {
+    "full_text": "Internal Memorandum\nOperations reviewed the current schedule and requested a status update from the project team."
+  },
+  "expected_validation": {
+    "applicable": true
+  }
+}

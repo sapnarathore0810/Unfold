@@ -1,0 +1,19 @@
+{
+  "document_id": "digital_invoice_01",
+  "filename": "digital_invoice_01.pdf",
+  "document_type": "Invoice",
+  "document_format": "pdf",
+  "processing_category": "digital",
+  "expected_full_text": "INV-100\nVendor: ACME Services\nInvoice Date: 27/12/2026\nSubtotal: INR 1,000.00\nTax: INR 180.00\nTotal: INR 1,180.00",
+  "expected_structured_fields": {
+    "invoice_number": null,
+    "vendor_name": "ACME Services",
+    "invoice_date": "27/12/2026",
+    "subtotal": "1000.00",
+    "tax_amount": "180.00",
+    "total_amount": "1180.00"
+  },
+  "expected_validation": {
+    "applicable": true
+  }
+}

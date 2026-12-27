@@ -15,6 +15,7 @@ from backend.app.services.classifier import classify_document
 from backend.app.services.document_pipeline import process_document
 from backend.app.services.extractor import extract_invoice, normalize_indian_amount
 from backend.app.services.ocr_engine import is_ocr_available
+from backend.app.services.ocr_normalizer import normalize_structured_ocr_text
 from backend.app.services.validator import validate_document
 
 
@@ -86,6 +87,37 @@ class DocumentPipelineTests(unittest.TestCase):
         fields = extract_invoice(text)
         self.assertEqual(str(fields["subtotal"]), "1000.00")
         self.assertEqual(str(fields["tax_amount"]), "180.00")
+        self.assertEqual(str(fields["total_amount"]), "1180.00")
+
+    def test_conservative_ocr_identifier_and_date_normalization(self):
+        result = normalize_structured_ocr_text(
+            "Invoice Number: INV-1 00\nInvoice Date: 27/1 2/2026"
+        )
+        self.assertIn("Invoice Number: INV-100", result["normalized_text"])
+        self.assertIn("27/12/2026", result["normalized_text"])
+        self.assertEqual(result["raw_text"], "Invoice Number: INV-1 00\nInvoice Date: 27/1 2/2026")
+        self.assertTrue(result["normalization_warnings"])
+
+    def test_ocr_normalization_preserves_ambiguous_and_invalid_values(self):
+        ambiguous = normalize_structured_ocr_text("Invoice Number: ACME 123 45")
+        self.assertIn("ACME 123 45", ambiguous["normalized_text"])
+        invalid_date = normalize_structured_ocr_text("Invoice Date: 31/02/2026")
+        self.assertIn("31/02/2026", invalid_date["normalized_text"])
+
+    def test_legitimate_spaced_identifier_and_correct_formats_are_preserved(self):
+        for raw in ("Invoice Number: ABC 123", "Invoice Number: INV-100", "Invoice Date: 27/12/2026"):
+            with self.subTest(raw=raw):
+                result = normalize_structured_ocr_text(raw)
+                self.assertIn(raw.split(": ", 1)[1], result["normalized_text"])
+
+    def test_normalized_ocr_example_extracts_expected_invoice_fields(self):
+        normalized = normalize_structured_ocr_text(
+            "TAX INVOICE\nInvoice Number: INV-1 00\nInvoice Date: 27/1 2/2026\n"
+            "Subtotal: INR 1,000.00\nTax: INR 180.00\nTotal: INR 1,180.00"
+        )
+        fields = extract_invoice(normalized["normalized_text"])
+        self.assertEqual(fields["invoice_number"], "INV-100")
+        self.assertEqual(fields["invoice_date"], "2026-12-27")
         self.assertEqual(str(fields["total_amount"]), "1180.00")
 
     def test_invoice_total_label_variations_and_indian_formatting(self):

@@ -1,0 +1,19 @@
+{
+  "document_id": "scanned_invoice_02",
+  "filename": "scanned_invoice_02.png",
+  "document_type": "Invoice",
+  "document_format": "png",
+  "processing_category": "ocr",
+  "expected_full_text": "Invoice\nInvoice Number: INV-410\nVendor: Delta Works\nInvoice Date: 14-06-2026\nSubtotal: EUR 1,25,000.50\nTax: EUR 12,500.05\nInvoice Total: EUR 137500.55",
+  "expected_structured_fields": {
+    "invoice_number": "INV-410",
+    "vendor_name": "Delta Works",
+    "invoice_date": "14-06-2026",
+    "subtotal": "125000.50",
+    "tax_amount": "12500.05",
+    "total_amount": "137500.55"
+  },
+  "expected_validation": {
+    "applicable": true
+  }
+}

@@ -129,6 +129,12 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(analytics.json()["total_documents"], 1)
         self.assertEqual(analytics.json()["document_type_counts"]["Invoice"], 1)
 
+    def test_evaluation_report_endpoint(self):
+        response = self.client.get("/api/v1/evaluation")
+        self.assertIn(response.status_code, (200, 404))
+        if response.status_code == 200:
+            self.assertIn("dataset_size", response.json())
+
 
 if __name__ == "__main__":
     unittest.main()

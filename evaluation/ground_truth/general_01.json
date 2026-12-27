@@ -1,0 +1,14 @@
+{
+  "document_id": "general_01",
+  "filename": "general_01.pdf",
+  "document_type": "General document",
+  "document_format": "pdf",
+  "processing_category": "digital",
+  "expected_full_text": "Project Meeting Notes\nParticipants discussed the launch timeline and assigned action items for the operations team.",
+  "expected_structured_fields": {
+    "full_text": "Project Meeting Notes\nParticipants discussed the launch timeline and assigned action items for the operations team."
+  },
+  "expected_validation": {
+    "applicable": true
+  }
+}

@@ -1,0 +1,1040 @@
+{
+  "dataset_size": 12,
+  "evaluation_timestamp": "2026-12-27T08:04:52.527711+00:00",
+  "evaluation_duration_seconds": 11.748869099988951,
+  "pipeline_configuration": {
+    "preprocessing": "grayscale, denoise, CLAHE; adaptive threshold disabled",
+    "ocr": "Tesseract eng"
+  },
+  "aggregate_metrics": {
+    "classification": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_category": {
+        "Invoice": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Receipt": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "General document": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "Invoice": {
+          "Invoice": 7,
+          "Receipt": 0,
+          "General document": 0,
+          "__failed__": 0
+        },
+        "Receipt": {
+          "Invoice": 0,
+          "Receipt": 3,
+          "General document": 0,
+          "__failed__": 0
+        },
+        "General document": {
+          "Invoice": 0,
+          "Receipt": 0,
+          "General document": 2,
+          "__failed__": 0
+        }
+      }
+    },
+    "mean_processing_duration_seconds": 0.9683127583339228,
+    "median_processing_duration_seconds": 0.06914550000510644,
+    "mean_ocr_confidence": 95.38140350877192,
+    "field_extraction_accuracy": 0.8285714285714286,
+    "field_extraction_counts": {
+      "correct": 58,
+      "mismatched": 1,
+      "missing": 0,
+      "unexpected": 11
+    },
+    "review_rate": 0.08333333333333333,
+    "category_breakdown": {
+      "Invoice": {
+        "count": 7,
+        "success": 7,
+        "failed": 0
+      },
+      "Receipt": {
+        "count": 3,
+        "success": 3,
+        "failed": 0
+      },
+      "General document": {
+        "count": 2,
+        "success": 2,
+        "failed": 0
+      }
+    },
+    "processing_method_breakdown": {
+      "direct_text": 8,
+      "ocr": 5
+    },
+    "ocr_cer": 0.10051353618258689,
+    "ocr_wer": 0.09166666666666666,
+    "direct_text_cer": 0.007804320933327108,
+    "direct_text_wer": 0.0,
+    "success_count": 12,
+    "failure_count": 0
+  },
+  "documents": [
+    {
+      "document": "digital_invoice_01.pdf",
+      "expected": {
+        "document_id": "digital_invoice_01",
+        "filename": "digital_invoice_01.pdf",
+        "document_type": "Invoice",
+        "document_format": "pdf",
+        "processing_category": "digital",
+        "expected_full_text": "INV-100\nVendor: ACME Services\nInvoice Date: 27/12/2026\nSubtotal: INR 1,000.00\nTax: INR 180.00\nTotal: INR 1,180.00",
+        "expected_structured_fields": {
+          "invoice_number": null,
+          "vendor_name": "ACME Services",
+          "invoice_date": "27/12/2026",
+          "subtotal": "1000.00",
+          "tax_amount": "180.00",
+          "total_amount": "1180.00"
+        },
+        "expected_validation": {
+          "applicable": true
+        }
+      },
+      "predicted": {
+        "invoice_number": "Date: 27/12/2026",
+        "vendor_name": "ACME Services",
+        "invoice_date": "2026-12-27",
+        "due_date": null,
+        "currency": "INR",
+        "subtotal": "1000.00",
+        "tax_amount": "180.00",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "1180.00",
+        "source_method": "regex and contextual keyword matching"
+      },
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "field_comparison": {
+        "accuracy": 0.7142857142857143,
+        "correct": 5,
+        "missing": 0,
+        "unexpected": 2,
+        "mismatched": 0,
+        "fields": {
+          "currency": {
+            "expected": null,
+            "predicted": "INR",
+            "status": "unexpected"
+          },
+          "invoice_date": {
+            "expected": "27/12/2026",
+            "predicted": "2026-12-27",
+            "status": "match"
+          },
+          "invoice_number": {
+            "expected": null,
+            "predicted": "Date: 27/12/2026",
+            "status": "unexpected"
+          },
+          "subtotal": {
+            "expected": "1000.00",
+            "predicted": "1000.00",
+            "status": "match"
+          },
+          "tax_amount": {
+            "expected": "180.00",
+            "predicted": "180.00",
+            "status": "match"
+          },
+          "total_amount": {
+            "expected": "1180.00",
+            "predicted": "1180.00",
+            "status": "match"
+          },
+          "vendor_name": {
+            "expected": "ACME Services",
+            "predicted": "ACME Services",
+            "status": "match"
+          }
+        }
+      }
+    },
+    {
+      "document": "digital_invoice_02.pdf",
+      "expected": {
+        "document_id": "digital_invoice_02",
+        "filename": "digital_invoice_02.pdf",
+        "document_type": "Invoice",
+        "document_format": "pdf",
+        "processing_category": "digital",
+        "expected_full_text": "Tax Invoice\nInvoice Number: INV-204\nSeller: North Star LLP\nInvoice Date: 2026-11-08\nSubtotal: USD 2,500.00\nTax: USD 250.00\nGrand Total: USD 2,750.00",
+        "expected_structured_fields": {
+          "invoice_number": "INV-204",
+          "vendor_name": "North Star LLP",
+          "invoice_date": "2026-11-08",
+          "subtotal": "2500.00",
+          "tax_amount": "250.00",
+          "total_amount": "2750.00"
+        },
+        "expected_validation": {
+          "applicable": true
+        }
+      },
+      "predicted": {
+        "invoice_number": "INV-204",
+        "vendor_name": "North Star LLP",
+        "invoice_date": "2026-11-08",
+        "due_date": null,
+        "currency": "USD",
+        "subtotal": "2500.00",
+        "tax_amount": "250.00",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "2750.00",
+        "source_method": "regex and contextual keyword matching"
+      },
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "field_comparison": {
+        "accuracy": 0.8571428571428571,
+        "correct": 6,
+        "missing": 0,
+        "unexpected": 1,
+        "mismatched": 0,
+        "fields": {
+          "currency": {
+            "expected": null,
+            "predicted": "USD",
+            "status": "unexpected"
+          },
+          "invoice_date": {
+            "expected": "2026-11-08",
+            "predicted": "2026-11-08",
+            "status": "match"
+          },
+          "invoice_number": {
+            "expected": "INV-204",
+            "predicted": "INV-204",
+            "status": "match"
+          },
+          "subtotal": {
+            "expected": "2500.00",
+            "predicted": "2500.00",
+            "status": "match"
+          },
+          "tax_amount": {
+            "expected": "250.00",
+            "predicted": "250.00",
+            "status": "match"
+          },
+          "total_amount": {
+            "expected": "2750.00",
+            "predicted": "2750.00",
+            "status": "match"
+          },
+          "vendor_name": {
+            "expected": "North Star LLP",
+            "predicted": "North Star LLP",
+            "status": "match"
+          }
+        }
+      }
+    },
+    {
+      "document": "digital_invoice_03.pdf",
+      "expected": {
+        "document_id": "digital_invoice_03",
+        "filename": "digital_invoice_03.pdf",
+        "document_type": "Invoice",
+        "document_format": "pdf",
+        "processing_category": "digital",
+        "expected_full_text": "Invoice\nInvoice Number: INV-300\nVendor: Beta Traders\nDate: 05.03.2026\nSub Total: GBP 750.10\nVAT: GBP 150.02\nAmount Payable: GBP 900.12",
+        "expected_structured_fields": {
+          "invoice_number": "INV-300",
+          "vendor_name": "Beta Traders",
+          "invoice_date": "05.03.2026",
+          "subtotal": "750.10",
+          "tax_amount": "150.02",
+          "total_amount": "750.10"
+        },
+        "expected_validation": {
+          "applicable": true
+        }
+      },
+      "predicted": {
+        "invoice_number": "INV-300",
+        "vendor_name": "Beta Traders",
+        "invoice_date": "2026-03-05",
+        "due_date": null,
+        "currency": "GBP",
+        "subtotal": "750.10",
+        "tax_amount": "150.02",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "900.12",
+        "source_method": "regex and contextual keyword matching"
+      },
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "field_comparison": {
+        "accuracy": 0.7142857142857143,
+        "correct": 5,
+        "missing": 0,
+        "unexpected": 1,
+        "mismatched": 1,
+        "fields": {
+          "currency": {
+            "expected": null,
+            "predicted": "GBP",
+            "status": "unexpected"
+          },
+          "invoice_date": {
+            "expected": "05.03.2026",
+            "predicted": "2026-03-05",
+            "status": "match"
+          },
+          "invoice_number": {
+            "expected": "INV-300",
+            "predicted": "INV-300",
+            "status": "match"
+          },
+          "subtotal": {
+            "expected": "750.10",
+            "predicted": "750.10",
+            "status": "match"
+          },
+          "tax_amount": {
+            "expected": "150.02",
+            "predicted": "150.02",
+            "status": "match"
+          },
+          "total_amount": {
+            "expected": "750.10",
+            "predicted": "900.12",
+            "status": "mismatch"
+          },
+          "vendor_name": {
+            "expected": "Beta Traders",
+            "predicted": "Beta Traders",
+            "status": "match"
+          }
+        }
+      }
+    },
+    {
+      "document": "scanned_invoice_01.png",
+      "expected": {
+        "document_id": "scanned_invoice_01",
+        "filename": "scanned_invoice_01.png",
+        "document_type": "Invoice",
+        "document_format": "png",
+        "processing_category": "ocr",
+        "expected_full_text": "TAX INVOICE\nInvoice Number: INV-100\nVendor: ACME Services\nInvoice Date: 27/12/2026\nSubtotal: INR 1,000.00\nTax: INR 180.00\nTotal: INR 1,180.00",
+        "expected_structured_fields": {
+          "invoice_number": "INV-100",
+          "vendor_name": "ACME Services",
+          "invoice_date": "27/12/2026",
+          "subtotal": "1000.00",
+          "tax_amount": "180.00",
+          "total_amount": "1180.00"
+        },
+        "expected_validation": {
+          "applicable": true
+        }
+      },
+      "predicted": {
+        "invoice_number": "INV-100",
+        "vendor_name": "ACME Services",
+        "invoice_date": "2026-12-27",
+        "due_date": null,
+        "currency": "INR",
+        "subtotal": "1000.00",
+        "tax_amount": "180.00",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "1180.00",
+        "source_method": "regex and contextual keyword matching"
+      },
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "field_comparison": {
+        "accuracy": 0.8571428571428571,
+        "correct": 6,
+        "missing": 0,
+        "unexpected": 1,
+        "mismatched": 0,
+        "fields": {
+          "currency": {
+            "expected": null,
+            "predicted": "INR",
+            "status": "unexpected"
+          },
+          "invoice_date": {
+            "expected": "27/12/2026",
+            "predicted": "2026-12-27",
+            "status": "match"
+          },
+          "invoice_number": {
+            "expected": "INV-100",
+            "predicted": "INV-100",
+            "status": "match"
+          },
+          "subtotal": {
+            "expected": "1000.00",
+            "predicted": "1000.00",
+            "status": "match"
+          },
+          "tax_amount": {
+            "expected": "180.00",
+            "predicted": "180.00",
+            "status": "match"
+          },
+          "total_amount": {
+            "expected": "1180.00",
+            "predicted": "1180.00",
+            "status": "match"
+          },
+          "vendor_name": {
+            "expected": "ACME Services",
+            "predicted": "ACME Services",
+            "status": "match"
+          }
+        }
+      }
+    },
+    {
+      "document": "scanned_invoice_02.png",
+      "expected": {
+        "document_id": "scanned_invoice_02",
+        "filename": "scanned_invoice_02.png",
+        "document_type": "Invoice",
+        "document_format": "png",
+        "processing_category": "ocr",
+        "expected_full_text": "Invoice\nInvoice Number: INV-410\nVendor: Delta Works\nInvoice Date: 14-06-2026\nSubtotal: EUR 1,25,000.50\nTax: EUR 12,500.05\nInvoice Total: EUR 137500.55",
+        "expected_structured_fields": {
+          "invoice_number": "INV-410",
+          "vendor_name": "Delta Works",
+          "invoice_date": "14-06-2026",
+          "subtotal": "125000.50",
+          "tax_amount": "12500.05",
+          "total_amount": "137500.55"
+        },
+        "expected_validation": {
+          "applicable": true
+        }
+      },
+      "predicted": {
+        "invoice_number": "INV-410",
+        "vendor_name": "Delta Works",
+        "invoice_date": "2026-06-14",
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": "125000.50",
+        "tax_amount": "12500.05",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "137500.55",
+        "source_method": "regex and contextual keyword matching"
+      },
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "field_comparison": {
+        "accuracy": 0.8571428571428571,
+        "correct": 6,
+        "missing": 0,
+        "unexpected": 1,
+        "mismatched": 0,
+        "fields": {
+          "currency": {
+            "expected": null,
+            "predicted": "EUR",
+            "status": "unexpected"
+          },
+          "invoice_date": {
+            "expected": "14-06-2026",
+            "predicted": "2026-06-14",
+            "status": "match"
+          },
+          "invoice_number": {
+            "expected": "INV-410",
+            "predicted": "INV-410",
+            "status": "match"
+          },
+          "subtotal": {
+            "expected": "125000.50",
+            "predicted": "125000.50",
+            "status": "match"
+          },
+          "tax_amount": {
+            "expected": "12500.05",
+            "predicted": "12500.05",
+            "status": "match"
+          },
+          "total_amount": {
+            "expected": "137500.55",
+            "predicted": "137500.55",
+            "status": "match"
+          },
+          "vendor_name": {
+            "expected": "Delta Works",
+            "predicted": "Delta Works",
+            "status": "match"
+          }
+        }
+      }
+    },
+    {
+      "document": "digital_receipt_01.pdf",
+      "expected": {
+        "document_id": "digital_receipt_01",
+        "filename": "digital_receipt_01.pdf",
+        "document_type": "Receipt",
+        "document_format": "pdf",
+        "processing_category": "digital",
+        "expected_full_text": "Receipt\nMerchant: Corner Cafe\nReceipt Number: R-77\nTransaction Date: 12/01/2026\nSubtotal: USD 18.50\nTax: USD 1.48\nTotal: USD 19.98",
+        "expected_structured_fields": {
+          "merchant_name": "Corner Cafe",
+          "receipt_number": "R-77",
+          "transaction_date": "12/01/2026",
+          "subtotal": "18.50",
+          "tax_amount": "1.48",
+          "total_amount": "19.98"
+        },
+        "expected_validation": {
+          "applicable": true
+        }
+      },
+      "predicted": {
+        "merchant_name": "Corner Cafe",
+        "receipt_number": "R-77",
+        "transaction_date": "2026-01-12",
+        "currency": "USD",
+        "subtotal": "18.50",
+        "tax_amount": "1.48",
+        "total_amount": "19.98",
+        "source_method": "regex and contextual keyword matching"
+      },
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "field_comparison": {
+        "accuracy": 0.8571428571428571,
+        "correct": 6,
+        "missing": 0,
+        "unexpected": 1,
+        "mismatched": 0,
+        "fields": {
+          "currency": {
+            "expected": null,
+            "predicted": "USD",
+            "status": "unexpected"
+          },
+          "merchant_name": {
+            "expected": "Corner Cafe",
+            "predicted": "Corner Cafe",
+            "status": "match"
+          },
+          "receipt_number": {
+            "expected": "R-77",
+            "predicted": "R-77",
+            "status": "match"
+          },
+          "subtotal": {
+            "expected": "18.50",
+            "predicted": "18.50",
+            "status": "match"
+          },
+          "tax_amount": {
+            "expected": "1.48",
+            "predicted": "1.48",
+            "status": "match"
+          },
+          "total_amount": {
+            "expected": "19.98",
+            "predicted": "19.98",
+            "status": "match"
+          },
+          "transaction_date": {
+            "expected": "12/01/2026",
+            "predicted": "2026-01-12",
+            "status": "match"
+          }
+        }
+      }
+    },
+    {
+      "document": "digital_receipt_02.pdf",
+      "expected": {
+        "document_id": "digital_receipt_02",
+        "filename": "digital_receipt_02.pdf",
+        "document_type": "Receipt",
+        "document_format": "pdf",
+        "processing_category": "digital",
+        "expected_full_text": "Merchant: Metro Store\nReceipt\nReceipt Number: R-88\nDate: 2026-02-14\nSubtotal: INR 300.00\nGST: INR 54.00\nAmount Paid: INR 354.00",
+        "expected_structured_fields": {
+          "merchant_name": "Metro Store",
+          "receipt_number": "R-88",
+          "transaction_date": "2026-02-14",
+          "subtotal": "300.00",
+          "tax_amount": "54.00",
+          "total_amount": "354.00"
+        },
+        "expected_validation": {
+          "applicable": true
+        }
+      },
+      "predicted": {
+        "merchant_name": "Metro Store",
+        "receipt_number": "R-88",
+        "transaction_date": "2026-02-14",
+        "currency": "INR",
+        "subtotal": "300.00",
+        "tax_amount": "54.00",
+        "total_amount": "354.00",
+        "source_method": "regex and contextual keyword matching"
+      },
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "field_comparison": {
+        "accuracy": 0.8571428571428571,
+        "correct": 6,
+        "missing": 0,
+        "unexpected": 1,
+        "mismatched": 0,
+        "fields": {
+          "currency": {
+            "expected": null,
+            "predicted": "INR",
+            "status": "unexpected"
+          },
+          "merchant_name": {
+            "expected": "Metro Store",
+            "predicted": "Metro Store",
+            "status": "match"
+          },
+          "receipt_number": {
+            "expected": "R-88",
+            "predicted": "R-88",
+            "status": "match"
+          },
+          "subtotal": {
+            "expected": "300.00",
+            "predicted": "300.00",
+            "status": "match"
+          },
+          "tax_amount": {
+            "expected": "54.00",
+            "predicted": "54.00",
+            "status": "match"
+          },
+          "total_amount": {
+            "expected": "354.00",
+            "predicted": "354.00",
+            "status": "match"
+          },
+          "transaction_date": {
+            "expected": "2026-02-14",
+            "predicted": "2026-02-14",
+            "status": "match"
+          }
+        }
+      }
+    },
+    {
+      "document": "scanned_receipt_01.png",
+      "expected": {
+        "document_id": "scanned_receipt_01",
+        "filename": "scanned_receipt_01.png",
+        "document_type": "Receipt",
+        "document_format": "png",
+        "processing_category": "ocr",
+        "expected_full_text": "RECEIPT\nMerchant: Green Market\nReceipt Number: R-91\nTransaction Date: 09/05/2026\nSubtotal: INR 500.00\nTax: INR 90.00\nTotal: INR 590.00",
+        "expected_structured_fields": {
+          "merchant_name": "Green Market",
+          "receipt_number": "R-91",
+          "transaction_date": "09/05/2026",
+          "subtotal": "500.00",
+          "tax_amount": "90.00",
+          "total_amount": "590.00"
+        },
+        "expected_validation": {
+          "applicable": true
+        }
+      },
+      "predicted": {
+        "merchant_name": "Green Market",
+        "receipt_number": "R-91",
+        "transaction_date": "2026-05-09",
+        "currency": "INR",
+        "subtotal": "500.00",
+        "tax_amount": "90.00",
+        "total_amount": "590.00",
+        "source_method": "regex and contextual keyword matching"
+      },
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "field_comparison": {
+        "accuracy": 0.8571428571428571,
+        "correct": 6,
+        "missing": 0,
+        "unexpected": 1,
+        "mismatched": 0,
+        "fields": {
+          "currency": {
+            "expected": null,
+            "predicted": "INR",
+            "status": "unexpected"
+          },
+          "merchant_name": {
+            "expected": "Green Market",
+            "predicted": "Green Market",
+            "status": "match"
+          },
+          "receipt_number": {
+            "expected": "R-91",
+            "predicted": "R-91",
+            "status": "match"
+          },
+          "subtotal": {
+            "expected": "500.00",
+            "predicted": "500.00",
+            "status": "match"
+          },
+          "tax_amount": {
+            "expected": "90.00",
+            "predicted": "90.00",
+            "status": "match"
+          },
+          "total_amount": {
+            "expected": "590.00",
+            "predicted": "590.00",
+            "status": "match"
+          },
+          "transaction_date": {
+            "expected": "09/05/2026",
+            "predicted": "2026-05-09",
+            "status": "match"
+          }
+        }
+      }
+    },
+    {
+      "document": "general_01.pdf",
+      "expected": {
+        "document_id": "general_01",
+        "filename": "general_01.pdf",
+        "document_type": "General document",
+        "document_format": "pdf",
+        "processing_category": "digital",
+        "expected_full_text": "Project Meeting Notes\nParticipants discussed the launch timeline and assigned action items for the operations team.",
+        "expected_structured_fields": {
+          "full_text": "Project Meeting Notes\nParticipants discussed the launch timeline and assigned action items for the operations team."
+        },
+        "expected_validation": {
+          "applicable": true
+        }
+      },
+      "predicted": {
+        "full_text": "Project Meeting Notes\nParticipants discussed the launch timeline and assigned action items for the operations team.\n",
+        "metadata": {},
+        "source_method": "full-text retention"
+      },
+      "predicted_category": "General document",
+      "status": "success",
+      "error": null,
+      "field_comparison": {
+        "accuracy": null,
+        "correct": 0,
+        "missing": 0,
+        "unexpected": 0,
+        "mismatched": 0,
+        "fields": {}
+      }
+    },
+    {
+      "document": "general_02.png",
+      "expected": {
+        "document_id": "general_02",
+        "filename": "general_02.png",
+        "document_type": "General document",
+        "document_format": "png",
+        "processing_category": "ocr",
+        "expected_full_text": "Internal Memorandum\nOperations reviewed the current schedule and requested a status update from the project team.",
+        "expected_structured_fields": {
+          "full_text": "Internal Memorandum\nOperations reviewed the current schedule and requested a status update from the project team."
+        },
+        "expected_validation": {
+          "applicable": true
+        }
+      },
+      "predicted": {
+        "full_text": "Internal Memorandum\n\nOperations reviewed the current schedule and requested a status update from the proje",
+        "metadata": {},
+        "source_method": "full-text retention"
+      },
+      "predicted_category": "General document",
+      "status": "success",
+      "error": null,
+      "field_comparison": {
+        "accuracy": null,
+        "correct": 0,
+        "missing": 0,
+        "unexpected": 0,
+        "mismatched": 0,
+        "fields": {}
+      }
+    },
+    {
+      "document": "multipage_invoice.pdf",
+      "expected": {
+        "document_id": "multipage_invoice",
+        "filename": "multipage_invoice.pdf",
+        "document_type": "Invoice",
+        "document_format": "pdf",
+        "processing_category": "multipage",
+        "expected_full_text": "Invoice Number: MP-12\nVendor: MultiPage Co\nInvoice Date: 01/04/2026\nSubtotal: INR 2,000.00\nTax: INR 360.00\nTotal: INR 2,360.00",
+        "expected_structured_fields": {
+          "invoice_number": "MP-12",
+          "vendor_name": "MultiPage Co",
+          "invoice_date": "01/04/2026",
+          "subtotal": "2000.00",
+          "tax_amount": "360.00",
+          "total_amount": "2360.00"
+        },
+        "expected_validation": {
+          "applicable": true
+        }
+      },
+      "predicted": {
+        "invoice_number": "MP-12",
+        "vendor_name": "MultiPage Co",
+        "invoice_date": "2026-04-01",
+        "due_date": null,
+        "currency": "INR",
+        "subtotal": "2000.00",
+        "tax_amount": "360.00",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "2360.00",
+        "source_method": "regex and contextual keyword matching"
+      },
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "field_comparison": {
+        "accuracy": 0.8571428571428571,
+        "correct": 6,
+        "missing": 0,
+        "unexpected": 1,
+        "mismatched": 0,
+        "fields": {
+          "currency": {
+            "expected": null,
+            "predicted": "INR",
+            "status": "unexpected"
+          },
+          "invoice_date": {
+            "expected": "01/04/2026",
+            "predicted": "2026-04-01",
+            "status": "match"
+          },
+          "invoice_number": {
+            "expected": "MP-12",
+            "predicted": "MP-12",
+            "status": "match"
+          },
+          "subtotal": {
+            "expected": "2000.00",
+            "predicted": "2000.00",
+            "status": "match"
+          },
+          "tax_amount": {
+            "expected": "360.00",
+            "predicted": "360.00",
+            "status": "match"
+          },
+          "total_amount": {
+            "expected": "2360.00",
+            "predicted": "2360.00",
+            "status": "match"
+          },
+          "vendor_name": {
+            "expected": "MultiPage Co",
+            "predicted": "MultiPage Co",
+            "status": "match"
+          }
+        }
+      }
+    },
+    {
+      "document": "invalid_invoice.pdf",
+      "expected": {
+        "document_id": "invalid_invoice",
+        "filename": "invalid_invoice.pdf",
+        "document_type": "Invoice",
+        "document_format": "pdf",
+        "processing_category": "digital",
+        "expected_full_text": "TAX INVOICE\nInvoice Number: BAD-1\nVendor: Inconsistent Ltd\nInvoice Date: 30/04/2026\nSubtotal: INR 100.00\nTax: INR 18.00\nTotal: INR 130.00",
+        "expected_structured_fields": {
+          "invoice_number": "BAD-1",
+          "vendor_name": "Inconsistent Ltd",
+          "invoice_date": "30/04/2026",
+          "subtotal": "100.00",
+          "tax_amount": "18.00",
+          "total_amount": "130.00"
+        },
+        "expected_validation": {
+          "applicable": true
+        }
+      },
+      "predicted": {
+        "invoice_number": "BAD-1",
+        "vendor_name": "Inconsistent Ltd",
+        "invoice_date": "2026-04-30",
+        "due_date": null,
+        "currency": "INR",
+        "subtotal": "100.00",
+        "tax_amount": "18.00",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "130.00",
+        "source_method": "regex and contextual keyword matching"
+      },
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "field_comparison": {
+        "accuracy": 0.8571428571428571,
+        "correct": 6,
+        "missing": 0,
+        "unexpected": 1,
+        "mismatched": 0,
+        "fields": {
+          "currency": {
+            "expected": null,
+            "predicted": "INR",
+            "status": "unexpected"
+          },
+          "invoice_date": {
+            "expected": "30/04/2026",
+            "predicted": "2026-04-30",
+            "status": "match"
+          },
+          "invoice_number": {
+            "expected": "BAD-1",
+            "predicted": "BAD-1",
+            "status": "match"
+          },
+          "subtotal": {
+            "expected": "100.00",
+            "predicted": "100.00",
+            "status": "match"
+          },
+          "tax_amount": {
+            "expected": "18.00",
+            "predicted": "18.00",
+            "status": "match"
+          },
+          "total_amount": {
+            "expected": "130.00",
+            "predicted": "130.00",
+            "status": "match"
+          },
+          "vendor_name": {
+            "expected": "Inconsistent Ltd",
+            "predicted": "Inconsistent Ltd",
+            "status": "match"
+          }
+        }
+      }
+    }
+  ],
+  "preprocessing_benchmark": [
+    {
+      "document": "scanned_invoice_01.png",
+      "method": "original",
+      "cer": 0.014184397163120567,
+      "wer": 0.0,
+      "ocr_confidence": 95.3,
+      "duration_seconds": 0.9372612000006484
+    },
+    {
+      "document": "scanned_invoice_01.png",
+      "method": "grayscale",
+      "cer": 0.014184397163120567,
+      "wer": 0.0,
+      "ocr_confidence": 95.3,
+      "duration_seconds": 0.7539659999893047
+    },
+    {
+      "document": "scanned_invoice_01.png",
+      "method": "existing",
+      "cer": 0.014184397163120567,
+      "wer": 0.0,
+      "ocr_confidence": 95.4,
+      "duration_seconds": 1.8925985999958357
+    },
+    {
+      "document": "scanned_invoice_01.png",
+      "method": "adaptive_threshold",
+      "cer": 0.014184397163120567,
+      "wer": 0.0,
+      "ocr_confidence": 94.0,
+      "duration_seconds": 0.6765917000011541
+    },
+    {
+      "document": "scanned_invoice_02.png",
+      "method": "original",
+      "cer": 0.013333333333333334,
+      "wer": 0.0,
+      "ocr_confidence": 94.45,
+      "duration_seconds": 0.9769646000058856
+    },
+    {
+      "document": "scanned_invoice_02.png",
+      "method": "grayscale",
+      "cer": 0.013333333333333334,
+      "wer": 0.0,
+      "ocr_confidence": 94.45,
+      "duration_seconds": 0.7538109000015538
+    },
+    {
+      "document": "scanned_invoice_02.png",
+      "method": "existing",
+      "cer": 0.013333333333333334,
+      "wer": 0.0,
+      "ocr_confidence": 94.5,
+      "duration_seconds": 1.9690633999998681
+    },
+    {
+      "document": "scanned_invoice_02.png",
+      "method": "adaptive_threshold",
+      "cer": 0.013333333333333334,
+      "wer": 0.0,
+      "ocr_confidence": 93.05,
+      "duration_seconds": 1.0215989999996964
+    }
+  ],
+  "limitations": [
+    "Synthetic dataset",
+    "Small controlled benchmark",
+    "Not a production real-world performance guarantee"
+  ]
+}
