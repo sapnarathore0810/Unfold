@@ -4,7 +4,7 @@ import { BarChart3, ChevronsLeft, ChevronsRight, Files, FlaskConical, LayoutDash
 import { api } from "../services/api";
 
 const links = [
-  ["/", "Overview", LayoutDashboard],
+  ["/workspace", "Overview", LayoutDashboard],
   ["/upload", "Upload Documents", Upload],
   ["/history", "Document History", Files],
   ["/analytics", "Analytics", BarChart3],
@@ -34,7 +34,7 @@ export default function Layout() {
   const nav = (
     <nav className="mt-8 space-y-1">
       {links.map(([to, label, Icon]) => (
-        <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}
+        <NavLink key={to} to={to} end={to === "/workspace"} onClick={() => setOpen(false)}
           className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
           <Icon size={18} /><span>{label}</span>
         </NavLink>
@@ -46,10 +46,12 @@ export default function Layout() {
     <div className={`app-shell ${collapsed ? "sidebar-collapsed" : ""}`}>
       <aside className="sidebar">
         <Brand />{nav}
-        <div className={`connection ${connection}`}><span />{connection === "connected" ? "Backend connected" : connection === "offline" ? "Backend offline" : "Checking backend"}</div>
-        <button className="collapse-toggle" onClick={() => setCollapsed((value) => !value)} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
-          {collapsed ? <ChevronsRight /> : <ChevronsLeft />}
-        </button>
+        <div className="sidebar-bottom">
+          <div className={`connection ${connection}`}><span />{connection === "connected" ? "Backend connected" : connection === "offline" ? "Backend offline" : "Checking backend"}</div>
+          <button className="collapse-toggle" onClick={() => setCollapsed((value) => !value)} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
+            {collapsed ? <ChevronsRight /> : <ChevronsLeft />}
+          </button>
+        </div>
       </aside>
       {open && <div className="mobile-panel" role="dialog" aria-modal="true"><div className="flex justify-between"><Brand /><button onClick={() => setOpen(false)} aria-label="Close menu"><X /></button></div>{nav}<button className="text-left mt-6 text-sm" onClick={() => setOpen(false)}>Close</button></div>}
       <main className="main-content">

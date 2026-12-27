@@ -26,5 +26,5 @@ export function StatusBadge({ value }) {
     not_reviewed: "Not reviewed",
     processed: "Processed",
   };
-  return <span className={`status-badge ${normalized.replaceAll("_", "-")}`}>{labels[normalized] || value || "Unknown"}</span>;
+  return <span className={`status-badge ${normalized.replaceAll("_", "-")}`}><span className="status-dot"/>{labels[normalized] || value || "Unknown"}</span>;
 }

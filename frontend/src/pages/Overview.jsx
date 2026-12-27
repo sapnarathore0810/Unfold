@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Upload } from "lucide-react";
-import { BarChart, Bar, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
+import { CheckCircle2, Clock3, FileStack, Files, ShieldCheck, Upload } from "lucide-react";
 import { api } from "../services/api";
 import { EmptyState, ErrorState, LoadingState, PageHeader, StatusBadge } from "../components/Common";
 
@@ -14,10 +13,10 @@ export default function Overview() {
   const status = data.processing_status_counts || {};
   const types = Object.entries(data.document_type_counts || {}).map(([name, count]) => ({ name, count }));
   const cards = [
-    ["Total documents", data.total_documents],
-    ["Processed", status.processed || 0],
-    ["Needs review", status.needs_review || 0],
-    ["Approved", data.review_status_counts?.approved || 0],
+    ["Total documents", data.total_documents, Files],
+    ["Processed", status.processed || 0, CheckCircle2],
+    ["Needs review", status.needs_review || 0, Clock3],
+    ["Approved", data.review_status_counts?.approved || 0, ShieldCheck],
   ];
   return (
     <>
@@ -25,20 +24,30 @@ export default function Overview() {
         actions={<Link className="button primary" to="/upload"><Upload size={17}/>Upload document</Link>} />
       {data.total_documents === 0 ? <EmptyState title="No documents yet" text="Upload a PDF or image to begin processing." action={<Link className="button" to="/upload">Upload document</Link>} /> :
         <>
-          <div className="stats-grid">{cards.map(([label, value]) => <div className="stat-card" key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>
+          <div className="stats-grid">{cards.map(([label, value, Icon]) => <div className="stat-card kpi-card" key={label}><div className="kpi-icon"><Icon size={19}/></div><div><span>{label}</span><strong className="tabular">{value}</strong></div></div>)}</div>
           <div className="overview-grid">
-            <section className="panel"><div className="panel-heading"><div><span>Document types</span><h2>Source distribution</h2></div></div>
-              {types.length ? <div className="chart"><ResponsiveContainer><BarChart data={types}><XAxis dataKey="name"/><YAxis allowDecimals={false}/><Tooltip/><Bar dataKey="count" fill="#7EA88D" radius={[4,4,0,0]}/></BarChart></ResponsiveContainer></div> : <EmptyState title="No type data" text="Processed document categories will appear here." />}
+            <section className="panel"><div className="panel-heading"><div><span>Document types</span><h2>Category breakdown</h2></div></div>
+              {types.length ? <div className="type-breakdown">{types.map((type) => <div className="type-row" key={type.name}><div><span>{type.name}</span><strong className="tabular">{type.count}</strong></div><div className="type-track"><span style={{width:`${data.total_documents ? type.count/data.total_documents*100 : 0}%`}}/></div></div>)}</div> : <EmptyState title="No type data" text="Processed document categories will appear here." />}
             </section>
-            <section className="panel"><div className="panel-heading"><div><span>Quality signals</span><h2>Processing metrics</h2></div></div>
+            <section className="panel compact-panel"><div className="panel-heading"><div><span>Processing</span><h2>Average metrics</h2></div></div>
               <dl className="metrics">
-                <div><dt>Average duration</dt><dd>{data.average_processing_duration == null ? "Unavailable" : `${Number(data.average_processing_duration).toFixed(2)} s`}</dd></div>
-                <div><dt>Average OCR confidence</dt><dd>{data.average_ocr_confidence == null ? "Unavailable" : `${Number(data.average_ocr_confidence).toFixed(1)}%`}</dd></div>
+                <div><dt>Duration</dt><dd className="tabular">{data.average_processing_duration == null ? "Unavailable" : `${Number(data.average_processing_duration).toFixed(2)} s`}</dd></div>
+                <div><dt>OCR confidence</dt><dd className="tabular">{data.average_ocr_confidence == null ? "Unavailable" : `${Number(data.average_ocr_confidence).toFixed(1)}%`}</dd></div>
               </dl>
             </section>
           </div>
+          <RecentDocuments />
         </>
       }
     </>
   );
+}
+
+function RecentDocuments() {
+  const [documents, setDocuments] = useState([]);
+  useEffect(() => {
+    api.documents({page:1,page_size:5}).then((data) => setDocuments(data.items || [])).catch(() => setDocuments([]));
+  }, []);
+  if (!documents.length) return null;
+  return <section className="panel recent-panel"><div className="panel-heading"><div><span>Activity</span><h2>Recent documents</h2></div></div><div className="table-wrap recent-table"><table><thead><tr><th>Document</th><th>Type</th><th>Processing</th><th>Review</th></tr></thead><tbody>{documents.map((document)=><tr key={document.id}><td><Link to={`/documents/${document.id}`}>{document.original_filename}</Link></td><td>{document.document_type || "—"}</td><td><StatusBadge value={document.processing_status}/></td><td><StatusBadge value={document.review_status}/></td></tr>)}</tbody></table></div></section>;
 }
