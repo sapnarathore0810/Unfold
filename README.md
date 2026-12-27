@@ -1,8 +1,8 @@
-# Unfold — Intelligent Document Processing Platform
+# Unfold — AI-Powered Intelligent Document Processing & Information Extraction Platform
 
 **Beyond paperwork.**
 
-Unfold is a local, full-stack document intelligence application for processing PDFs and images, extracting structured information, validating results and supporting human review. It combines embedded-text PDF processing, Tesseract OCR, computer vision preprocessing, rule-based classification and extraction, SQLite persistence and a React review workspace.
+Unfold is an applied AI engineering and data science project for processing PDFs, scanned documents and images. It combines computer vision, OCR, rule-based NLP, spatial document understanding, structured information extraction, validation, human review and quantitative synthetic benchmarking.
 
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -12,42 +12,198 @@ Unfold is a local, full-stack document intelligence application for processing P
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![Tesseract OCR](https://img.shields.io/badge/Tesseract_OCR-5.5.6-5B8C5A)
 
-## Overview
+## Real-world problem
 
-Organizations frequently receive documents as PDFs, scans and photographs. Manual review is repetitive, error-prone and difficult to scale, especially when documents contain mixed layouts, tables and inconsistent financial fields.
+Organizations receive documents across inconsistent formats: searchable PDFs, scans, photographs, tables and documents with missing or ambiguous fields. Manual extraction is repetitive, difficult to audit and prone to transcription and validation errors.
 
-Unfold provides a local workflow that:
+Unfold addresses this problem by turning document intake into a traceable workflow: detect the document format, extract text, classify the document, identify structured fields and tables, validate financial relationships, route uncertainty to human review and export usable data.
 
-- accepts PDFs, JPG/JPEG and PNG documents;
-- extracts embedded text or routes low-text pages to OCR;
-- classifies invoices, receipts and general documents;
-- extracts fields and invoice line items;
-- validates financial relationships;
-- preserves original and reviewed values separately;
-- supports exports and operational analytics.
+The system is intentionally explainable: extraction evidence and OCR word coordinates remain available rather than presenting a single opaque result.
 
-The project is an engineering MVP and portfolio platform, not a production-certified document-processing system.
+## AI/DS solution overview
 
-## Key features
+Unfold is an intelligent document processing (IDP) system built from established computer vision, OCR and rule-based information-extraction components. It demonstrates:
 
-- PDF and scanned image ingestion.
-- PyMuPDF embedded-text extraction and page-level OCR routing.
-- Tesseract OCR with word-level boxes and confidence.
-- OpenCV/Pillow image preprocessing.
-- Explainable rule-based invoice, receipt and general-document classification.
-- Structured invoice and receipt field extraction.
-- Conservative OCR identifier/date normalization.
-- Layout-aware invoice line-item extraction from PDF word coordinates and OCR boxes.
-- Invoice-level and line-item validation.
-- Human review, correction, revalidation and approval.
-- Original, latest, corrected and effective extraction kept distinct.
-- OCR Inspector and preprocessing preview APIs/UI.
-- Document search, filters, pagination and history.
-- JSON, CSV and Excel exports.
-- Operational dashboard and analytics.
-- Synthetic 12-document and 50-document evaluation reports.
+- adaptive routing between embedded PDF text and OCR;
+- OCR confidence and word-boundary evidence;
+- document classification;
+- contextual and regular-expression-based field extraction;
+- spatial invoice table reconstruction;
+- uncertainty-aware validation;
+- human-in-the-loop correction and approval;
+- reproducible synthetic benchmarks and failure analysis.
 
-## Screenshots
+Unfold does not claim custom-trained machine-learning or deep-learning models, LLM integration or production-grade accuracy.
+
+## Core AI engineering capabilities
+
+- **Intelligent OCR:** Tesseract OCR for scanned pages and images.
+- **Adaptive OCR routing:** direct embedded-text extraction for usable PDF pages; OCR for low-text pages.
+- **Computer vision preprocessing:** grayscale, denoise, contrast enhancement and optional threshold-oriented inspection.
+- **Document classification:** explainable rule-based Invoice, Receipt and General document signals.
+- **Information extraction:** regex, labels, contextual matching and date/number normalization.
+- **Spatial understanding:** PDF and Tesseract word coordinates for table reconstruction.
+- **OCR normalization:** conservative repair of suspicious identifier/date whitespace.
+- **Uncertainty handling:** missing, ambiguous and inconsistent values remain visible.
+- **Human-in-the-loop review:** preserve AI results and reviewer corrections separately.
+- **Evaluation:** CER, WER, classification metrics, field outcomes and synthetic benchmarks.
+
+## Document intelligence architecture
+
+```mermaid
+flowchart LR
+    UI[React landing page and workspace] --> API[FastAPI REST API]
+    API --> PIPE[Document processing pipeline]
+    PIPE --> PDF[PyMuPDF]
+    PIPE --> CV[OpenCV and Pillow]
+    CV --> OCR[Tesseract OCR]
+    PDF --> OCR
+    PIPE --> CLASS[Document classifier]
+    CLASS --> EXT[Field and line-item extraction]
+    EXT --> VAL[Validation]
+    VAL --> REVIEW[Human review]
+    REVIEW --> EXP[JSON CSV XLSX exports]
+    API --> DB[(SQLite)]
+    API --> STORE[(Private runtime files)]
+    API --> REPORTS[(Saved evaluation reports)]
+```
+
+The frontend and public landing page are separate from the application shell. The backend remains local and single-user; the SQLite operational data and private uploads are not public assets.
+
+## Computer vision and OCR pipeline
+
+```mermaid
+flowchart TD
+    I[Input PDF or image] --> V[Document and size validation]
+    V --> R{PDF or image}
+    R -->|PDF| P[Page-level processing]
+    P --> D[Embedded text extraction]
+    D --> T{Meaningful text?}
+    T -->|Yes| DT[Direct text]
+    T -->|Low text| RD[Render page]
+    R -->|Image| IMG[Bounded image loading]
+    IMG --> PP[Grayscale denoise contrast optional threshold]
+    RD --> PP
+    PP --> OCR[Tesseract OCR]
+    DT --> N[Text normalization]
+    OCR --> N
+```
+
+OCR routing is an implementation heuristic, not a calibrated document-type or OCR-quality model. OCR confidence is reported separately from measured accuracy and from extraction correctness.
+
+## NLP and information extraction
+
+Current extraction is rule-based:
+
+- document keywords and patterns for classification;
+- regular expressions for invoice/receipt identifiers and labels;
+- contextual field matching;
+- date parsing and normalized ISO representations;
+- Decimal or precise numeric representations for monetary fields;
+- conservative OCR normalization for clearly identifiable dates and identifiers.
+
+Extraction results retain source context where practical. Missing values are not invented to satisfy a schema.
+
+## Layout-aware document understanding
+
+The spatial implementation uses:
+
+- PyMuPDF `get_text("words")` coordinates for digital PDFs;
+- Tesseract word boxes for OCR pages;
+- header detection and column-boundary inference;
+- vertical row alignment;
+- horizontal assignment to reconstructed columns;
+- multi-word description grouping;
+- continuation and repeated-header handling where reliable.
+
+OCR and PDF coordinate spaces are kept separate. OCR Inspector uses the exact OCR-input image and dimension metadata rather than drawing inferred boxes over the original document.
+
+## Validation and uncertainty handling
+
+The validator:
+
+- reports missing required fields;
+- validates dates and numeric values;
+- flags negative/inconsistent amounts;
+- checks invoice subtotal/tax/total relationships when sufficient fields exist;
+- applies line-item arithmetic checks only where table completeness is sufficiently reliable;
+- returns warnings and blocking errors for human review.
+
+Uncertainty is not silently corrected. Calculated values are not substituted for missing OCR quantities.
+
+## Human-in-the-loop intelligence
+
+The system separates:
+
+- original AI extraction;
+- latest automatic extraction;
+- corrected human extraction;
+- effective export values.
+
+Corrections are schema-validated and revalidated. An approved document is reset to review status when edited. Reprocessing is designed not to overwrite reviewer corrections silently.
+
+## AI evaluation and experimental benchmarking
+
+Unfold includes a 12-document historical benchmark and a separate 50-document extended synthetic benchmark.
+
+Evaluation areas include:
+
+- classification accuracy and confusion matrix;
+- precision, recall and F1;
+- field extraction outcomes;
+- Character Error Rate (CER);
+- Word Error Rate (WER);
+- OCR confidence;
+- processing duration;
+- line-item row counts/matching;
+- financial validation outcomes;
+- preprocessing comparisons;
+- failure/error analysis.
+
+### Historical 12-document report
+
+From [evaluation/evaluation_report.json](evaluation/evaluation_report.json):
+
+- Dataset: 12 documents.
+- 7 invoices, 3 receipts and 2 general documents.
+- Classification accuracy: 100%.
+- Macro F1: 1.0.
+- Field extraction accuracy: 82.86%.
+- OCR CER: 0.100514.
+- OCR WER: 0.091667.
+- Direct-text CER: 0.007804.
+- Direct-text WER: 0.0.
+- Mean OCR confidence: 95.38%.
+- Success/failure: 12/0.
+
+### Audited 50-document report
+
+From [evaluation/evaluation_extended_report.json](evaluation/evaluation_extended_report.json):
+
+- Dataset: 50 documents.
+- 15 digital PDF invoices, 15 scanned invoices, 10 receipts, 5 general documents and 5 mixed/multipage documents.
+- Classification accuracy: 100%.
+- Macro F1: 1.0.
+- Audited field extraction accuracy: 90.99%.
+- Mean OCR confidence: 95.40%.
+- Success/failure: 50/0.
+- Mean/median/P95 processing duration in the saved report: 2.1455 s / 0.0583 s / 5.6595 s.
+- Reported line items: 65 expected, 55 predicted, 35 matched/exact, 30 missing and 20 unexpected.
+- Saved financial validation: TP/FP/TN/FN 2/0/33/0 and precision/recall/F1 1.0.
+
+OCR confidence is not accuracy. Synthetic benchmark results are not real-world production guarantees. Methodology corrections should be distinguished from extraction algorithm improvements.
+
+## Key engineering challenges and solutions
+
+- **Digital versus scanned documents:** PDF pages use embedded text when sufficient; low-text PDF pages and images can be routed to OCR.
+- **OCR recognition errors:** conservative OCR normalization repairs strong date/identifier candidates and preserves uncertain evidence.
+- **Invoice table reconstruction:** PDF and OCR spatial coordinates support header/column/row reconstruction.
+- **OCR box alignment:** OCR metadata and exact OCR-input dimensions support a shared coordinate system.
+- **Human correction persistence:** original/latest/corrected/effective values are stored separately.
+- **Benchmark methodology:** prior reports are preserved as historical baselines while audited datasets/reports are kept separate.
+- **Laptop efficiency:** bounded images, sequential evaluation and threadpool/background worker choices reduce 8 GB RAM pressure.
+
+## Application screenshots
 
 ### Homepage
 
@@ -65,85 +221,49 @@ The project is an engineering MVP and portfolio platform, not a production-certi
 
 ![Analytics Dashboard](docs/screenshots/ANALYTICS.png)
 
-## System architecture
-
-```mermaid
-flowchart LR
-    U[User] --> L[Public React landing page]
-    U --> F[React and Vite workspace]
-    F -->|Fetch / multipart| API[FastAPI API]
-    API --> PIPE[Document pipeline]
-    PIPE --> PDF[PyMuPDF]
-    PIPE --> CV[OpenCV and Pillow]
-    CV --> OCR[Tesseract OCR]
-    PDF --> OCR
-    PIPE --> CLASS[Rule-based classification]
-    CLASS --> EXTRACT[Field and line-item extraction]
-    EXTRACT --> VALID[Financial and data validation]
-    VALID --> REVIEW[Human review]
-    REVIEW --> EXPORT[JSON CSV XLSX]
-    API --> DB[(SQLite)]
-    API --> UPLOADS[(Private runtime uploads)]
-    API --> INSPECT[(Private OCR and preview files)]
-    API --> EVAL[Saved evaluation reports]
-```
-
-## Document intelligence pipeline
-
-```mermaid
-flowchart TD
-    A[Upload PDF or image] --> B[Validate format signature and size]
-    B --> C{Document type}
-    C -->|PDF| D[Process pages in order]
-    D --> E[Extract embedded text]
-    E --> F{Meaningful text heuristic}
-    F -->|Sufficient| G[Use direct text]
-    F -->|Low text| H[Render page and run OCR]
-    C -->|Image| I[Load bounded image]
-    I --> J[Preprocess selected image]
-    J --> H
-    G --> K[Normalize structured text]
-    H --> K
-    K --> L[Classify document]
-    L --> M[Extract fields]
-    L --> N[Extract line items]
-    M --> O[Validate fields and arithmetic]
-    N --> O
-    O --> P[Persist original and processing results]
-    P --> Q[Human review corrections]
-    Q --> R[Revalidation approval and export]
-```
-
-Digital PDF pages with usable embedded text normally use direct-text extraction. Low-text pages may be routed to rendering and OCR. OCR routing is a heuristic and can misclassify mixed-content pages.
-
 ## Technology stack
 
-| Area | Technologies |
-|---|---|
-| Frontend | React 19, Vite, JavaScript, Tailwind CSS, React Router, Recharts, Lucide React |
-| Backend | Python 3.10, FastAPI, Uvicorn, Pydantic |
-| Computer vision | OpenCV, Pillow, NumPy |
-| OCR | Tesseract OCR 5.5.6, pytesseract |
-| Documents | PyMuPDF |
-| Database | Python `sqlite3`, SQLite |
-| Exports | Python JSON/CSV modules, OpenPyXL |
-| Evaluation | Python standard library, synthetic fixtures, JSON reports |
-| Testing | unittest, FastAPI TestClient |
+### Computer vision
 
-## Engineering concepts demonstrated
+- OpenCV
+- Pillow
+- NumPy
 
-- Optical character recognition and OCR confidence handling.
-- Computer vision preprocessing and bounded image operations.
-- Rule-based NLP for classification and contextual field extraction.
-- Spatial document understanding using PDF/OCR coordinates.
-- Document coordinate transformations and OCR overlays.
-- Human-in-the-loop review and approval.
-- Decimal-based financial validation.
-- REST API design and multipart uploads.
-- Local SQLite persistence and backward-compatible JSON extensions.
-- Synthetic benchmark generation, CER/WER, classification and field metrics.
+### Document intelligence and OCR
 
-No custom deep-learning model or trained transformer is claimed.
+- PyMuPDF
+- Tesseract OCR
+- pytesseract
+
+### NLP and information extraction
+
+- Explainable rule-based classification
+- Regular expressions
+- Contextual field matching
+- Date and numeric normalization
+- Spatial table reconstruction algorithms
+
+### Evaluation
+
+- Synthetic ground truth
+- Accuracy, precision, recall and F1
+- Character Error Rate and Word Error Rate
+- Processing-duration measurement
+
+### Backend
+
+- Python 3.10
+- FastAPI
+- Pydantic
+- SQLite
+
+### Frontend
+
+- React
+- Vite
+- Tailwind CSS
+- Recharts
+- Lucide React
 
 ## Project structure
 
@@ -160,11 +280,6 @@ Unfold/
 │   ├── requirements.txt
 │   └── tests/
 ├── docs/
-│   ├── api-contract.md
-│   ├── architecture.md
-│   ├── concepts.md
-│   ├── evaluation.md
-│   ├── troubleshooting.md
 │   └── screenshots/
 ├── evaluation/
 │   ├── dataset/
@@ -177,89 +292,39 @@ Unfold/
 │   ├── src/
 │   ├── package.json
 │   └── package-lock.json
+├── data/
+│   ├── uploads/
+│   └── exports/
 ├── samples/
-└── data/
-    ├── uploads/
-    └── exports/
+└── README.md
 ```
 
-Runtime environments, dependencies, build output, private uploads and caches are not listed.
+Virtual environments, dependencies, build output, private uploads and cache files are excluded.
 
-## Evaluation and benchmarking
-
-### Historical 12-document benchmark
-
-From [evaluation/evaluation_report.json](evaluation/evaluation_report.json):
-
-- Dataset: 12 documents.
-- Classification accuracy: 100%.
-- Macro F1: 1.0.
-- Field extraction accuracy: 82.86%.
-- OCR CER: 0.100514.
-- OCR WER: 0.091667.
-- Direct-text CER: 0.007804.
-- Direct-text WER: 0.0.
-- Mean OCR confidence: 95.38%.
-- Success/failure: 12/0.
-
-Processing-method breakdown in that report:
-
-- 8 direct-text pages.
-- 5 OCR pages.
-
-### Audited 50-document benchmark
-
-From [evaluation/evaluation_extended_report.json](evaluation/evaluation_extended_report.json):
-
-- Dataset: 50 documents.
-- Composition: 15 digital PDF invoices, 15 scanned invoices, 10 receipts, 5 general documents and 5 mixed/multipage documents.
-- Classification accuracy: 100%.
-- Macro F1: 1.0.
-- Audited field extraction accuracy: 90.99%.
-- Mean OCR confidence: 95.40%.
-- 50 successes and 0 failures.
-- Processing mean/median/P95 duration in the saved report: 2.1455 s / 0.0583 s / 5.6595 s.
-- Mixed/multipage CER/WER: 0.050336 / 0.0 in the latest audited report.
-- Line items: 65 expected rows, 55 predicted, 35 matched/exact, 30 missing and 20 unexpected.
-- Financial validation: TP/FP/TN/FN 2/0/33/0; precision/recall/F1 1.0.
-
-The benchmark run and report were generated in a synthetic Windows/Python environment. OCR confidence is not OCR or extraction accuracy.
-
-The audit also identified that 100% classification and perfect financial counts may reflect repetitive synthetic templates and narrow labels. Synthetic benchmark results are not real-world production guarantees.
-
-## Installation and setup
+## Installation and usage
 
 ### Prerequisites
 
-- Python 3.10.
-- Node.js and npm.
-- Tesseract OCR with English language data.
-- Windows is the primary verified environment.
+- Python 3.10
+- Node.js/npm
+- Tesseract OCR and English language data
+- Windows is the primary verified environment
 
-### Clone
+### Clone and backend setup
 
 ```bash
 git clone https://github.com/sapnarathore0810/Unfold.git
 cd Unfold
-```
-
-### Backend
-
-```powershell
 py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r backend\requirements.txt
 ```
-
-If activation policy blocks activation, call `.venv\Scripts\python.exe` directly instead.
 
 Verify Tesseract:
 
 ```powershell
 & "C:\Program Files\Tesseract-OCR\tesseract.exe" --version
 ```
-
-The application also checks `tesseract` on `PATH`.
 
 Start FastAPI:
 
@@ -273,7 +338,7 @@ Swagger:
 http://127.0.0.1:8000/docs
 ```
 
-### Frontend
+### Frontend setup
 
 ```powershell
 cd frontend
@@ -287,44 +352,28 @@ Local frontend:
 http://127.0.0.1:5173
 ```
 
-Copy [frontend/.env.example](frontend/.env.example) to `frontend/.env` if a backend URL override is required.
-
-## API endpoints
+## API overview
 
 | Method | Route | Purpose |
 |---|---|---|
 | GET | `/api/v1/health` | Backend health |
-| POST | `/api/v1/documents` | Multipart upload and processing |
-| GET | `/api/v1/documents` | Paginated/searchable history |
+| POST | `/api/v1/documents` | Upload/process document |
+| GET | `/api/v1/documents` | Search/filter/paginate history |
 | GET | `/api/v1/documents/{id}` | Document detail |
-| DELETE | `/api/v1/documents/{id}` | Delete document and managed files |
-| GET | `/api/v1/documents/{id}/preview` | Document preview |
-| GET | `/api/v1/documents/{id}/download` | Original download |
+| DELETE | `/api/v1/documents/{id}` | Delete document |
 | POST | `/api/v1/documents/{id}/reprocess` | Reprocess document |
 | PATCH | `/api/v1/documents/{id}/review` | Save corrections |
-| POST | `/api/v1/documents/{id}/approve` | Approve reviewed document |
-| GET | `/api/v1/documents/{id}/export` | Single-document export |
+| POST | `/api/v1/documents/{id}/approve` | Approve document |
+| GET | `/api/v1/documents/{id}/preview` | Preview |
+| GET | `/api/v1/documents/{id}/download` | Download original |
+| GET | `/api/v1/documents/{id}/export` | Export |
 | POST | `/api/v1/exports/batch` | Batch export |
 | GET | `/api/v1/documents/{id}/ocr/{page}` | OCR metadata |
-| GET | `/api/v1/documents/{id}/ocr/{page}/image` | OCR input image |
 | GET | `/api/v1/documents/{id}/preprocessing/{page}` | Preprocessing metadata |
 | GET | `/api/v1/dashboard/stats` | Operational dashboard |
-| GET | `/api/v1/analytics` | Extended operational analytics |
-| GET | `/api/v1/evaluation` | Saved original evaluation |
-| GET | `/api/v1/evaluation/extended` | Saved 50-document evaluation |
-
-See [docs/api-contract.md](docs/api-contract.md) for payload and response details.
-
-## Usage workflow
-
-1. Upload a PDF or supported image.
-2. Wait for processing to complete.
-3. Open the document workspace.
-4. Inspect original text, fields, OCR evidence or preprocessing.
-5. Correct extracted fields or line items.
-6. Review validation warnings and errors.
-7. Approve when blocking checks pass.
-8. Export corrected or original effective values as JSON, CSV or XLSX.
+| GET | `/api/v1/analytics` | Operational analytics |
+| GET | `/api/v1/evaluation` | Historical evaluation |
+| GET | `/api/v1/evaluation/extended` | 50-document evaluation |
 
 ## Testing and reproducibility
 
@@ -347,50 +396,30 @@ cd frontend
 npm run build
 ```
 
-Generate and run historical 12-document evaluation:
+Historical benchmark:
 
 ```powershell
 .\.venv\Scripts\python.exe evaluation\generate_dataset.py
 .\.venv\Scripts\python.exe backend/evaluate.py
 ```
 
-Generate and run 50-document evaluation:
+Extended benchmark:
 
 ```powershell
 .\.venv\Scripts\python.exe evaluation\generate_extended_dataset.py
 .\.venv\Scripts\python.exe backend/evaluate_extended.py
 ```
 
-## Privacy and data handling
-
-Unfold is designed for local, single-user development. Documents are stored in runtime directories, OCR/inspection derivatives are private managed files and SQLite stores operational metadata/results locally.
-
-- `.venv`, `node_modules`, frontend build output and Python caches are ignored.
-- Database files, uploads and exports are ignored from Git.
-- CORS is intended to remain restricted to local frontend origins.
-- Authentication, encryption-at-rest, audit-grade access control and production deployment are not implemented.
-
-Private documents should not be committed or placed in public screenshots.
-
-## Limitations
+## Limitations and future research
 
 - Rule-based layouts are sensitive to document structure.
-- OCR quality depends on Tesseract language data and source quality.
-- Complex tables, merged cells and unusual layouts may not reconstruct reliably.
-- Scanned and mixed/multipage line-item extraction remains limited.
-- Synthetic benchmarks do not establish real-world production accuracy.
-- Classification templates are repetitive and 100% synthetic accuracy should not be generalized.
-- No custom trained ML/deep-learning model is included.
-- Frontend and backend are intended for local use, not public deployment.
+- OCR quality depends on source quality and Tesseract language data.
+- Complex scanned tables, merged cells and unusual layouts remain difficult.
+- Synthetic benchmarks are controlled and repetitive.
+- Results are not production-grade real-world guarantees.
+- The application is local/single-user and has no authentication or hardened deployment.
 
-## Future roadmap
-
-- More diverse layouts and held-out labelled datasets.
-- Improved OCR and table reconstruction.
-- Additional document formats and multilingual OCR.
-- Authentication and access controls.
-- Production deployment and hardened storage.
-- Broader export and review integrations.
+Future work could include broader labeled datasets, layout-aware extraction models, multilingual OCR, improved table reconstruction, authentication/access controls and production deployment.
 
 ## Author
 
@@ -401,4 +430,4 @@ Terna Engineering College
 - GitHub: https://github.com/sapnarathore0810
 - LinkedIn: https://www.linkedin.com/in/sapna-rathore
 
-No project license is included unless approved separately.
+No project license is included without explicit permission.
