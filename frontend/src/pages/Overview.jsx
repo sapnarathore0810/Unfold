@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle2, Clock3, FileStack, Files, ShieldCheck, Upload } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock3, Files, ShieldCheck, Upload } from "lucide-react";
 import { api } from "../services/api";
 import { EmptyState, ErrorState, LoadingState, PageHeader, StatusBadge } from "../components/Common";
 
@@ -17,6 +17,7 @@ export default function Overview() {
     ["Processed", status.processed || 0, CheckCircle2],
     ["Needs review", status.needs_review || 0, Clock3],
     ["Approved", data.review_status_counts?.approved || 0, ShieldCheck],
+    ["Failed", status.failed || 0, AlertCircle],
   ];
   return (
     <>
@@ -45,9 +46,14 @@ export default function Overview() {
 
 function RecentDocuments() {
   const [documents, setDocuments] = useState([]);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
-    api.documents({page:1,page_size:5}).then((data) => setDocuments(data.items || [])).catch(() => setDocuments([]));
+    api.documents({page:1,page_size:5})
+      .then((data) => setDocuments(data.items || []))
+      .catch(() => setDocuments([]))
+      .finally(() => setLoading(false));
   }, []);
+  if (loading) return null;
   if (!documents.length) return null;
-  return <section className="panel recent-panel"><div className="panel-heading"><div><span>Activity</span><h2>Recent documents</h2></div></div><div className="table-wrap recent-table"><table><thead><tr><th>Document</th><th>Type</th><th>Processing</th><th>Review</th></tr></thead><tbody>{documents.map((document)=><tr key={document.id}><td><Link to={`/documents/${document.id}`}>{document.original_filename}</Link></td><td>{document.document_type || "—"}</td><td><StatusBadge value={document.processing_status}/></td><td><StatusBadge value={document.review_status}/></td></tr>)}</tbody></table></div></section>;
+  return <section className="panel recent-panel"><div className="panel-heading recent-heading"><div><span>Activity</span><h2>Recent documents</h2></div><Link className="panel-link" to="/history">View history</Link></div><div className="table-wrap recent-table"><table><thead><tr><th>Document</th><th>Type</th><th>Processing</th><th>Review</th></tr></thead><tbody>{documents.map((document)=><tr key={document.id}><td><Link to={`/documents/${document.id}`}>{document.original_filename}</Link></td><td>{document.document_type || "—"}</td><td><StatusBadge value={document.processing_status}/></td><td><StatusBadge value={document.review_status}/></td></tr>)}</tbody></table></div></section>;
 }

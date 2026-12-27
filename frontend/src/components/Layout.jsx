@@ -32,7 +32,8 @@ export default function Layout() {
   }, []);
 
   const nav = (
-    <nav className="mt-8 space-y-1">
+    <nav className="workspace-nav" aria-label="Workspace navigation">
+      <div className="workspace-nav-label">Workspace</div>
       {links.map(([to, label, Icon]) => (
         <NavLink key={to} to={to} end={to === "/workspace"} onClick={() => setOpen(false)}
           className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>

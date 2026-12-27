@@ -25,6 +25,7 @@ export default function Workspace() {
   const [selectedWord, setSelectedWord] = useState(null);
   const [preprocessing, setPreprocessing] = useState(null);
   const [lineItems, setLineItems] = useState([]);
+  const [hasChanges, setHasChanges] = useState(false);
   const load = () => api.document(id).then((d) => { setDocument(d); setCorrections(d.corrected_extraction || d.original_extraction || {}); }).catch((e) => setError(e.message));
   useEffect(() => { load(); }, [id]);
   useEffect(() => {
@@ -35,6 +36,7 @@ export default function Workspace() {
       || document.original_line_items?.items
       || [];
     setLineItems(effective);
+    setHasChanges(false);
   }, [document?.id, document?.updated_timestamp]);
   useEffect(() => {
     if (tab !== "ocr") return;
@@ -61,7 +63,7 @@ export default function Workspace() {
     link.download = "";
     link.click();
   };
-  const save = async () => { setFeedback(""); try { const result = await api.review(id, corrections, lineItems); setDocument(result); setFeedback("Corrections saved and validation refreshed."); } catch (e) { setFeedback(e.message); } };
+  const save = async () => { setFeedback(""); try { const result = await api.review(id, corrections, lineItems); setDocument(result); setHasChanges(false); setFeedback("Corrections saved and validation refreshed."); } catch (e) { setFeedback(e.message); } };
   const approve = async () => { setFeedback(""); try { const result = await api.approve(id); setDocument(result); setFeedback("Document approved."); } catch (e) { setFeedback(e.message); } };
   if (error) return <ErrorState error={error}/>;
   if (!document) return <LoadingState label="Loading document workspace…" />;
@@ -69,7 +71,7 @@ export default function Workspace() {
   const isPdf = mime.includes("pdf") || document.original_filename?.toLower?.().endsWith(".pdf");
   return (
     <div className="workspace">
-      <div className="workspace-heading"><div><div className="eyebrow">Document {id}</div><h1>{document.original_filename}</h1></div><div className="workspace-actions"><a className="button" href={api.downloadUrl(id)} target="_blank" rel="noreferrer"><Download size={16}/>Download</a><div className="export-menu"><button className="button">Export</button><div><button onClick={() => downloadExport("json")}>JSON</button><button onClick={() => downloadExport("csv")}>CSV</button><button onClick={() => downloadExport("xlsx")}>Excel XLSX</button></div></div></div></div>
+      <div className="workspace-heading"><div><div className="workspace-breadcrumb">Workspace / Documents / {id}</div><div className="eyebrow">Document review</div><h1 title={document.original_filename}>{document.original_filename}</h1>{hasChanges && <div className="unsaved-indicator">Unsaved changes</div>}</div><div className="workspace-actions"><a className="button" href={api.downloadUrl(id)} target="_blank" rel="noreferrer"><Download size={16}/>Download</a><div className="export-menu"><button className="button">Export</button><div><button onClick={() => downloadExport("json")}>JSON</button><button onClick={() => downloadExport("csv")}>CSV</button><button onClick={() => downloadExport("xlsx")}>Excel XLSX</button></div></div></div></div>
       <div className="workspace-grid">
         <section className="preview-panel">
           <div className="preview-toolbar"><span>Original document</span><a href={api.previewUrl(id)} target="_blank" rel="noreferrer" aria-label="Open preview"><ExternalLink size={17}/></a></div>
@@ -86,7 +88,7 @@ export default function Workspace() {
                 (key === "invoice_date" && /date/i.test(warning))
               ));
               const missing = corrections[key] == null || String(corrections[key]).trim() === "";
-              return <label className={`${missing ? "missing-field" : ""} ${uncertain ? "uncertain-field" : ""}`} key={key}><span>{label}{missing ? " — Missing" : ""}{uncertain ? " — OCR normalization uncertain" : ""}</span><input value={corrections[key] ?? ""} onChange={(e) => setCorrections({ ...corrections, [key]: e.target.value })}/>{document.original_extraction?.[key] != null && <small>Original: {String(document.original_extraction[key])}</small>}</label>;
+              return <label className={`${missing ? "missing-field" : ""} ${uncertain ? "uncertain-field" : ""}`} key={key}><span>{label}{missing ? " — Missing" : ""}{uncertain ? " — OCR normalization uncertain" : ""}</span><input value={corrections[key] ?? ""} onChange={(e) => { setCorrections({ ...corrections, [key]: e.target.value }); setHasChanges(true); }}/>{document.original_extraction?.[key] != null && <small>Original: {String(document.original_extraction[key])}</small>}</label>;
             })}</div> :
               <div className="field-list"><label><span>Extracted text</span><textarea value={document.processing_result?.combined_text || ""} readOnly/></label></div>}
             <ValidationPanel validation={document.validation}/>
@@ -96,7 +98,7 @@ export default function Workspace() {
           {tab === "text" && <div className="text-view">{document.processing_result?.combined_text || document.original_text || "No extracted text."}</div>}
           {tab === "ocr" && <OcrInspector id={id} pages={pages} page={ocrPage} setPage={setOcrPage} info={ocrInfo} error={ocrError} showBoxes={showBoxes} setShowBoxes={setShowBoxes} minimum={confidenceMinimum} setMinimum={setConfidenceMinimum} selected={selectedWord} setSelected={setSelectedWord} />}
           {tab === "preprocessing" && <PreprocessingView id={id} page={ocrPage} setPage={setOcrPage} pages={pages} data={preprocessing} />}
-          {tab === "line-items" && <LineItemsEditor items={lineItems} setItems={setLineItems} />}
+          {tab === "line-items" && <LineItemsEditor items={lineItems} setItems={(items) => { setLineItems(items); setHasChanges(true); }} />}
           {tab === "processing" && <div className="processing-view">
             <p><strong>Duration:</strong> {document.processing_duration == null ? "Unavailable" : `${Number(document.processing_duration).toFixed(2)} s`}</p>
             {(pages || []).map((page) => <div className="method-row" key={page.page_number}>
