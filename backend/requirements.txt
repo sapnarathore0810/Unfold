@@ -1,1 +1,7 @@
 # Dependencies will be added incrementally as features are implemented.
+PyMuPDF==1.28.2
+opencv-python-headless==5.1.0.95
+pytesseract==0.3.13
+Pillow==12.3.0
+numpy==2.2.6
+pydantic==2.14.4
