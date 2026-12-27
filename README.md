@@ -73,4 +73,52 @@ The project is designed for Windows 11 development with an existing activated Py
 
 ## Current Development Status
 
-**Initialization only.** The folder structure and project documentation are present. OCR, PDF processing, APIs, database implementation, React setup, processing results and dummy functionality are not included.
+The initial structure, document pipeline and local FastAPI/SQLite backend are implemented. React frontend development is not yet included.
+
+## Backend status
+
+The Python document pipeline and local FastAPI backend are implemented. SQLite runtime data is stored at `data/unfold.db`; uploads are managed in `data/uploads/`.
+
+### Setup
+
+Activate the existing virtual environment and install the documented dependencies:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend\requirements.txt
+```
+
+Tesseract OCR must be installed separately on Windows. The default executable is `C:\Program Files\Tesseract-OCR\tesseract.exe`.
+
+### Start the backend
+
+Bind explicitly to local development interfaces:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+Swagger documentation is available at `http://127.0.0.1:8000/docs`.
+
+### Core API contract
+
+- `GET /api/v1/health`
+- `POST /api/v1/documents`
+- `GET /api/v1/documents`
+- `GET /api/v1/documents/{document_id}`
+- `DELETE /api/v1/documents/{document_id}`
+- `GET /api/v1/documents/{document_id}/preview`
+- `GET /api/v1/documents/{document_id}/download`
+- `POST /api/v1/documents/{document_id}/reprocess`
+- `PATCH /api/v1/documents/{document_id}/review`
+- `POST /api/v1/documents/{document_id}/approve`
+- `GET /api/v1/documents/{document_id}/export?format=json|csv|xlsx`
+- `POST /api/v1/exports/batch`
+- `GET /api/v1/dashboard/stats`
+- `GET /api/v1/analytics`
+
+Upload example:
+
+```powershell
+curl.exe -F "file=@samples/invoice.pdf" http://127.0.0.1:8000/api/v1/documents
+```
