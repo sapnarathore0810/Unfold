@@ -43,3 +43,26 @@ The preprocessing subset compared original, grayscale, existing preprocessing an
 ```
 
 The report is separate from operational SQLite history and does not modify approved records or uploads.
+
+## Extended 50-document benchmark
+
+Generate and run:
+
+```powershell
+.\.venv\Scripts\python.exe evaluation\generate_extended_dataset.py
+.\.venv\Scripts\python.exe backend/evaluate_extended.py
+```
+
+This separate report contains 15 digital PDF invoices, 15 scanned invoices, 10 receipts, 5 general documents and 5 multipage/mixed documents. It is exposed through `/api/v1/evaluation/extended`. The original 12-document report remains unchanged.
+
+## Integrity audit
+
+The audited report is kept separately from prior historical reports. Identified issues included:
+
+- DMY/ISO date strings requiring documented canonical date normalization.
+- Pipeline metadata keys such as `source_method` not being treated as document fields.
+- Financial warning strings mixing missing fields/OCR uncertainty with arithmetic failures.
+- Multipage ground truth omitting continuation-page text.
+- Synthetic PDFs initially rendering table text at a shared insertion x-coordinate rather than spatial table columns.
+
+After source-ground-truth corrections and evaluator corrections, the audited saved report reports 90.99% field extraction accuracy, 35 exact/matched line rows out of 65 expected, and financial validation TP/FP/TN/FN of 2/0/33/0. Mixed/multipage CER decreased from approximately 0.4065 to 0.0503 after continuation text was included in ground truth.

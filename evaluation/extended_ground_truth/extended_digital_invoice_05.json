@@ -1,0 +1,37 @@
+{
+  "document_id": "extended_digital_invoice_05",
+  "filename": "extended_digital_invoice_05.pdf",
+  "document_type": "Invoice",
+  "document_format": "pdf",
+  "processing_category": "digital",
+  "condition": "digital_pdf",
+  "expected_full_text": "TAX INVOICE\nInvoice Number: EXT-104\nVendor: Greenfield Services\nInvoice Date: 27/12/2026\nDue Date: 10/01/2027\nCurrency: INR\nDescription Quantity Unit Price Amount\nMulti Word Product 2 140.00 280.00\nService Item 2 70.00 140.00\nSubtotal: INR 420.00\nTax: INR 75.60\nTotal: INR 495.60",
+  "expected_structured_fields": {
+    "invoice_number": "EXT-104",
+    "vendor_name": "Greenfield Services",
+    "invoice_date": "27/12/2026",
+    "due_date": "10/01/2027",
+    "currency": "INR",
+    "subtotal": "420.00",
+    "tax_amount": "75.60",
+    "total_amount": "495.60"
+  },
+  "expected_line_items": [
+    {
+      "description": "Multi Word Product",
+      "quantity": "2",
+      "unit_price": "140.00",
+      "amount": "280.00"
+    },
+    {
+      "description": "Service Item",
+      "quantity": "2",
+      "unit_price": "70.00",
+      "amount": "140.00"
+    }
+  ],
+  "expected_validation": {
+    "applicable": true,
+    "financial_valid": true
+  }
+}

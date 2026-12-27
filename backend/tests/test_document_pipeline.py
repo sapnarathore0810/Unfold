@@ -172,6 +172,9 @@ class DocumentPipelineTests(unittest.TestCase):
         result = process_document(path)
         self.assertEqual(result["pages"][0]["processing_method"], "ocr")
         self.assertIsNotNone(result["pages"][0]["text"])
+        self.assertIn("ocr_image_width", result["pages"][0])
+        self.assertIn("ocr_image_height", result["pages"][0])
+        self.assertEqual(result["pages"][0]["coordinate_space"], "ocr_input_pixels")
 
 
 if __name__ == "__main__":

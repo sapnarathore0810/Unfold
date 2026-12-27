@@ -1,0 +1,37 @@
+{
+  "document_id": "extended_digital_invoice_03",
+  "filename": "extended_digital_invoice_03.pdf",
+  "document_type": "Invoice",
+  "document_format": "pdf",
+  "processing_category": "digital",
+  "condition": "digital_pdf",
+  "expected_full_text": "TAX INVOICE\nInvoice Number: EXT-102\nVendor: Bluebird Trading\nInvoice Date: 27/12/2026\nDue Date: 10/01/2027\nCurrency: EUR\nDescription Quantity Unit Price Amount\nMulti Word Product 3 120.00 360.00\nService Item 2 60.00 120.00\nSubtotal: EUR 480.00\nTax: EUR 86.40\nTotal: EUR 566.40",
+  "expected_structured_fields": {
+    "invoice_number": "EXT-102",
+    "vendor_name": "Bluebird Trading",
+    "invoice_date": "27/12/2026",
+    "due_date": "10/01/2027",
+    "currency": "EUR",
+    "subtotal": "480.00",
+    "tax_amount": "86.40",
+    "total_amount": "566.40"
+  },
+  "expected_line_items": [
+    {
+      "description": "Multi Word Product",
+      "quantity": "3",
+      "unit_price": "120.00",
+      "amount": "360.00"
+    },
+    {
+      "description": "Service Item",
+      "quantity": "2",
+      "unit_price": "60.00",
+      "amount": "120.00"
+    }
+  ],
+  "expected_validation": {
+    "applicable": true,
+    "financial_valid": true
+  }
+}

@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .api.routes import create_router
 from .api.evaluation_routes import create_evaluation_router
-from .config import CORS_ORIGINS, DATABASE_PATH, EXPORT_DIR, MAX_UPLOAD_BYTES, UPLOAD_DIR
+from .config import CORS_ORIGINS, DATABASE_PATH, EXPORT_DIR, INSPECTION_DIR, MAX_UPLOAD_BYTES, UPLOAD_DIR
 from .database.database import Database
 
 
@@ -22,6 +22,7 @@ def create_app(
     upload_path = Path(upload_dir)
     upload_path.mkdir(parents=True, exist_ok=True)
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    INSPECTION_DIR.mkdir(parents=True, exist_ok=True)
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
@@ -44,7 +45,7 @@ def create_app(
         allow_headers=["Accept", "Authorization", "Content-Type", "X-Requested-With"],
     )
     application.include_router(
-        create_router(database, upload_path, MAX_UPLOAD_BYTES),
+        create_router(database, upload_path, MAX_UPLOAD_BYTES, INSPECTION_DIR),
         prefix="/api/v1",
     )
     application.include_router(create_evaluation_router(), prefix="/api/v1")

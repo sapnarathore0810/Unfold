@@ -151,3 +151,14 @@ The MVP allows two AI-processing operations concurrently. The same document cann
 
 - `409`: same document busy or operation not permitted while processing.
 - `503`: global AI processing capacity busy.
+
+## OCR and preprocessing inspection
+
+- `GET /api/v1/documents/{document_id}/ocr/{page_number}`: OCR page metadata, dimensions, coordinate space and boxes.
+- `GET /api/v1/documents/{document_id}/ocr/{page_number}/image`: private exact OCR-input PNG.
+- `GET /api/v1/documents/{document_id}/preprocessing/{page_number}`: generated preview metadata and variant URLs.
+- `GET /api/v1/documents/{document_id}/preprocessing/{page_number}/image/{name}`: private preview; names are `original`, `grayscale`, `denoise`, `contrast`, `adaptive_threshold`, `actual_ocr_input`.
+
+These routes are document-scoped and reject missing/unrelated pages. Older records without OCR dimensions return an unavailable state.
+
+Invoice details include `line_items` in processing output and exports. Review requests may include `line_items` alongside `corrected_fields`; automatic and corrected line items are stored separately.

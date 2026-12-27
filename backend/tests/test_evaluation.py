@@ -1,6 +1,7 @@
 import unittest
 
 from backend.app.services.evaluation import cer, wer, edit_distance, field_comparison, classification_metrics
+from backend.evaluate_extended import line_item_metrics
 
 
 class EvaluationTests(unittest.TestCase):
@@ -45,6 +46,16 @@ class EvaluationTests(unittest.TestCase):
         empty = classification_metrics([], [], ["Invoice", "Receipt", "General document"])
         self.assertIsNone(empty["accuracy"])
         self.assertIsNone(empty["macro_f1"])
+
+    def test_extended_row_matching_missing_duplicate_and_exact(self):
+        expected = [{"description": "Keyboard", "quantity": "2", "unit_price": "10", "amount": "20"}]
+        missing = line_item_metrics(expected, {"items": []})
+        self.assertEqual(missing["missing_rows"], 1)
+        exact = line_item_metrics(expected, {"items": [{"description": "Keyboard", "quantity": "2",
+                                                       "unit_price": "10", "amount": "20"}]})
+        self.assertEqual(exact["exact_row_matches"], 1)
+        duplicate = line_item_metrics(expected, {"items": [expected[0], expected[0]]})
+        self.assertGreaterEqual(duplicate["unexpected_rows"], 1)
 
 
 if __name__ == "__main__":

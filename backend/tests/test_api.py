@@ -135,6 +135,45 @@ class ApiTests(unittest.TestCase):
         if response.status_code == 200:
             self.assertIn("dataset_size", response.json())
 
+    def test_extended_evaluation_report_endpoint(self):
+        response = self.client.get("/api/v1/evaluation/extended")
+        self.assertIn(response.status_code, (200, 404))
+        if response.status_code == 200:
+            self.assertEqual(response.json()["dataset_size"], 50)
+
+    def test_reprocessing_persists_new_scanned_line_items(self):
+        source = Path(__file__).resolve().parents[2] / "data" / "uploads" / "ea9f443bc91a4d879ba4fb30c29e6484.png"
+        if not source.exists():
+            self.skipTest("Stored document 4 scanned invoice is not present.")
+        stored_name = "reprocess-regression.png"
+        (Path(self.temp_directory.name) / "uploads").mkdir(exist_ok=True)
+        (Path(self.temp_directory.name) / "uploads" / stored_name).write_bytes(source.read_bytes())
+        now = "2026-12-27T00:00:00+00:00"
+        database = self.app.state.database
+        stale = {
+            "items": [{
+                "description": "Keyboard", "quantity": None, "unit_price": "1500.00",
+                "amount": "3000.00",
+            }]
+        }
+        with database.connect() as connection:
+            cursor = connection.execute(
+                """INSERT INTO documents
+                (original_filename,stored_filename,file_size,mime_type,file_hash,
+                 upload_timestamp,updated_timestamp,processing_status,original_line_items)
+                VALUES (?,?,?,?,?,?,?,?,?)""",
+                ("scan.png", stored_name, source.stat().st_size, "image/png",
+                 "reprocess-regression", now, now, "needs_review", json.dumps(stale)),
+            )
+            document_id = cursor.lastrowid
+        response = self.client.post(f"/api/v1/documents/{document_id}/reprocess")
+        self.assertEqual(response.status_code, 200)
+        quantities = {item["description"]: item["quantity"]
+                      for item in response.json()["effective_line_items"]["items"]}
+        self.assertEqual(quantities["Keyboard"], "2")
+        self.assertEqual(quantities["Mouse"], "3")
+        self.assertEqual(quantities["Monitor"], "1")
+
 
 if __name__ == "__main__":
     unittest.main()

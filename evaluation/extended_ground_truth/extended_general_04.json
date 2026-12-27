@@ -1,0 +1,17 @@
+{
+  "document_id": "extended_general_04",
+  "filename": "extended_general_04.png",
+  "document_type": "General document",
+  "document_format": "png",
+  "processing_category": "ocr",
+  "condition": "low_contrast",
+  "expected_full_text": "General Document\nProject memorandum 3\nOperations reviewed the schedule and requested a status update.",
+  "expected_structured_fields": {
+    "full_text": "General Document\nProject memorandum 3\nOperations reviewed the schedule and requested a status update."
+  },
+  "expected_line_items": [],
+  "expected_validation": {
+    "applicable": false,
+    "financial_valid": true
+  }
+}

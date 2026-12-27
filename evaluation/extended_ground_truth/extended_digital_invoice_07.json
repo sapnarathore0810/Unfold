@@ -1,0 +1,37 @@
+{
+  "document_id": "extended_digital_invoice_07",
+  "filename": "extended_digital_invoice_07.pdf",
+  "document_type": "Invoice",
+  "document_format": "pdf",
+  "processing_category": "digital",
+  "condition": "digital_pdf",
+  "expected_full_text": "TAX INVOICE\nInvoice Number: EXT-106\nVendor: Northstar Systems\nInvoice Date: 27/12/2026\nDue Date: 10/01/2027\nCurrency: EUR\nDescription Quantity Unit Price Amount\nMulti Word Product 1 160.00 160.00\nService Item 2 80.00 160.00\nSubtotal: EUR 320.00\nTax: EUR 57.60\nTotal: EUR 377.60",
+  "expected_structured_fields": {
+    "invoice_number": "EXT-106",
+    "vendor_name": "Northstar Systems",
+    "invoice_date": "27/12/2026",
+    "due_date": "10/01/2027",
+    "currency": "EUR",
+    "subtotal": "320.00",
+    "tax_amount": "57.60",
+    "total_amount": "377.60"
+  },
+  "expected_line_items": [
+    {
+      "description": "Multi Word Product",
+      "quantity": "1",
+      "unit_price": "160.00",
+      "amount": "160.00"
+    },
+    {
+      "description": "Service Item",
+      "quantity": "2",
+      "unit_price": "80.00",
+      "amount": "160.00"
+    }
+  ],
+  "expected_validation": {
+    "applicable": true,
+    "financial_valid": true
+  }
+}

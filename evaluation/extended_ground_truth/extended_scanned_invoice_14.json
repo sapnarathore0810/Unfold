@@ -1,0 +1,37 @@
+{
+  "document_id": "extended_scanned_invoice_14",
+  "filename": "extended_scanned_invoice_14.png",
+  "document_type": "Invoice",
+  "document_format": "png",
+  "processing_category": "ocr",
+  "condition": "low_contrast",
+  "expected_full_text": "TAX INVOICE\nInvoice Number: EXT-113\nVendor: Atlas Components\nInvoice Date: 2026-11-08\nDue Date: 2026-12-08\nCurrency: USD\nDescription Quantity Unit Price Amount\nMulti Word Product 2 230.00 460.00\nService Item 3 115.00 345.00\nSubtotal: USD 805.00\nTax: USD 144.90\nTotal: USD 949.90",
+  "expected_structured_fields": {
+    "invoice_number": "EXT-113",
+    "vendor_name": "Atlas Components",
+    "invoice_date": "2026-11-08",
+    "due_date": "2026-12-08",
+    "currency": "USD",
+    "subtotal": "805.00",
+    "tax_amount": "144.90",
+    "total_amount": "949.90"
+  },
+  "expected_line_items": [
+    {
+      "description": "Multi Word Product",
+      "quantity": "2",
+      "unit_price": "230.00",
+      "amount": "460.00"
+    },
+    {
+      "description": "Service Item",
+      "quantity": "3",
+      "unit_price": "115.00",
+      "amount": "345.00"
+    }
+  ],
+  "expected_validation": {
+    "applicable": true,
+    "financial_valid": true
+  }
+}

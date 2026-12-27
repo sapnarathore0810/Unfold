@@ -1,0 +1,37 @@
+{
+  "document_id": "extended_scanned_invoice_04",
+  "filename": "extended_scanned_invoice_04.png",
+  "document_type": "Invoice",
+  "document_format": "png",
+  "processing_category": "ocr",
+  "condition": "low_contrast",
+  "expected_full_text": "TAX INVOICE\nInvoice Number: EXT-103\nVendor: Atlas Components\nInvoice Date: 2026-11-08\nDue Date: 2026-12-08\nCurrency: GBP\nDescription Quantity Unit Price Amount\nMulti Word Product 1 130.00 130.00\nService Item 3 65.00 195.00\nSubtotal: GBP 325.00\nTax: GBP 58.50\nTotal: GBP 383.50",
+  "expected_structured_fields": {
+    "invoice_number": "EXT-103",
+    "vendor_name": "Atlas Components",
+    "invoice_date": "2026-11-08",
+    "due_date": "2026-12-08",
+    "currency": "GBP",
+    "subtotal": "325.00",
+    "tax_amount": "58.50",
+    "total_amount": "383.50"
+  },
+  "expected_line_items": [
+    {
+      "description": "Multi Word Product",
+      "quantity": "1",
+      "unit_price": "130.00",
+      "amount": "130.00"
+    },
+    {
+      "description": "Service Item",
+      "quantity": "3",
+      "unit_price": "65.00",
+      "amount": "195.00"
+    }
+  ],
+  "expected_validation": {
+    "applicable": true,
+    "financial_valid": true
+  }
+}

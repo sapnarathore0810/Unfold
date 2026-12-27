@@ -26,6 +26,9 @@ export const api = {
   analytics: () => request("/analytics").then((r) => r.json()),
   evaluation: () => request("/evaluation").then((r) => r.json()),
   evaluationDetails: () => request("/evaluation/details").then((r) => r.json()),
+  extendedEvaluation: () => request("/evaluation/extended").then((r) => r.json()),
+  ocrInspection: (id, page) => request(`/documents/${id}/ocr/${page}`).then((r) => r.json()),
+  preprocessingInspection: (id, page) => request(`/documents/${id}/preprocessing/${page}`).then((r) => r.json()),
   documents: (params = {}) => {
     const query = new URLSearchParams();
     Object.entries(params).forEach(([key, value]) => {
@@ -40,16 +43,22 @@ export const api = {
     return request("/documents", { method: "POST", body: form }).then((r) => r.json());
   },
   reprocess: (id) => request(`/documents/${id}/reprocess`, { method: "POST" }).then((r) => r.json()),
-  review: (id, correctedFields) =>
+  review: (id, correctedFields, lineItems) =>
     request(`/documents/${id}/review`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ corrected_fields: correctedFields }),
+      body: JSON.stringify({
+        corrected_fields: correctedFields,
+        ...(lineItems !== undefined ? { line_items: lineItems } : {}),
+      }),
     }).then((r) => r.json()),
   approve: (id) => request(`/documents/${id}/approve`, { method: "POST" }).then((r) => r.json()),
   deleteDocument: (id) => request(`/documents/${id}`, { method: "DELETE" }),
   previewUrl: (id) => `${API_BASE}/documents/${id}/preview`,
   downloadUrl: (id) => `${API_BASE}/documents/${id}/download`,
+  ocrImageUrl: (id, page) => `${API_BASE}/documents/${id}/ocr/${page}/image`,
+  preprocessingImageUrl: (id, page, name) =>
+    `${API_BASE}/documents/${id}/preprocessing/${page}/image/${name}`,
   exportUrl: (id, format) => `${API_BASE}/documents/${id}/export?format=${format}`,
   batchExport: (ids, format) =>
     request("/exports/batch", {

@@ -1,0 +1,17 @@
+{
+  "document_id": "extended_general_02",
+  "filename": "extended_general_02.pdf",
+  "document_type": "General document",
+  "document_format": "pdf",
+  "processing_category": "digital",
+  "condition": "digital_pdf",
+  "expected_full_text": "General Document\nProject memorandum 1\nOperations reviewed the schedule and requested a status update.",
+  "expected_structured_fields": {
+    "full_text": "General Document\nProject memorandum 1\nOperations reviewed the schedule and requested a status update."
+  },
+  "expected_line_items": [],
+  "expected_validation": {
+    "applicable": false,
+    "financial_valid": true
+  }
+}

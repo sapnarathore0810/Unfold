@@ -1,0 +1,22 @@
+{
+  "document_id": "extended_receipt_05",
+  "filename": "extended_receipt_05.pdf",
+  "document_type": "Receipt",
+  "document_format": "pdf",
+  "processing_category": "digital",
+  "condition": "digital_pdf",
+  "expected_full_text": "RECEIPT\nMerchant: Fictional Store 4\nReceipt Number: R-504\nTransaction Date: 12/01/2026\nSubtotal: INR 304.00\nTax: INR 58.00\nTotal: INR 362.00",
+  "expected_structured_fields": {
+    "merchant_name": "Fictional Store 4",
+    "receipt_number": "R-504",
+    "transaction_date": "12/01/2026",
+    "subtotal": "304.00",
+    "tax_amount": "58.00",
+    "total_amount": "362.00"
+  },
+  "expected_line_items": [],
+  "expected_validation": {
+    "applicable": false,
+    "financial_valid": true
+  }
+}

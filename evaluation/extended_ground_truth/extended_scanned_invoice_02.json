@@ -1,0 +1,37 @@
+{
+  "document_id": "extended_scanned_invoice_02",
+  "filename": "extended_scanned_invoice_02.png",
+  "document_type": "Invoice",
+  "document_format": "png",
+  "processing_category": "ocr",
+  "condition": "blur",
+  "expected_full_text": "TAX INVOICE\nInvoice Number: EXT-101\nVendor: Northstar Systems\nInvoice Date: 2026-11-08\nDue Date: 2026-12-08\nCurrency: USD\nDescription Quantity Unit Price Amount\nMulti Word Product 2 110.00 220.00\nService Item 3 55.00 165.00\nSubtotal: USD 385.00\nTax: USD 69.30\nTotal: USD 454.30",
+  "expected_structured_fields": {
+    "invoice_number": "EXT-101",
+    "vendor_name": "Northstar Systems",
+    "invoice_date": "2026-11-08",
+    "due_date": "2026-12-08",
+    "currency": "USD",
+    "subtotal": "385.00",
+    "tax_amount": "69.30",
+    "total_amount": "454.30"
+  },
+  "expected_line_items": [
+    {
+      "description": "Multi Word Product",
+      "quantity": "2",
+      "unit_price": "110.00",
+      "amount": "220.00"
+    },
+    {
+      "description": "Service Item",
+      "quantity": "3",
+      "unit_price": "55.00",
+      "amount": "165.00"
+    }
+  ],
+  "expected_validation": {
+    "applicable": true,
+    "financial_valid": true
+  }
+}

@@ -49,6 +49,15 @@ class Database:
     def initialize(self) -> None:
         with self.connect() as connection:
             connection.executescript(SCHEMA)
+            columns = {row["name"] for row in connection.execute("PRAGMA table_info(documents)")}
+            if "original_line_items" not in columns:
+                connection.execute("ALTER TABLE documents ADD COLUMN original_line_items TEXT")
+            if "corrected_line_items" not in columns:
+                connection.execute("ALTER TABLE documents ADD COLUMN corrected_line_items TEXT")
+            if "latest_extraction" not in columns:
+                connection.execute("ALTER TABLE documents ADD COLUMN latest_extraction TEXT")
+            if "latest_line_items" not in columns:
+                connection.execute("ALTER TABLE documents ADD COLUMN latest_line_items TEXT")
 
 
 def row_to_dict(row: sqlite3.Row | None) -> dict[str, Any] | None:

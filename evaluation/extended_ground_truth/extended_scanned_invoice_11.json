@@ -1,0 +1,37 @@
+{
+  "document_id": "extended_scanned_invoice_11",
+  "filename": "extended_scanned_invoice_11.png",
+  "document_type": "Invoice",
+  "document_format": "png",
+  "processing_category": "ocr",
+  "condition": "clean",
+  "expected_full_text": "TAX INVOICE\nInvoice Number: EXT-110\nVendor: Cedar Office Supplies\nInvoice Date: 27/12/2026\nDue Date: 10/01/2027\nCurrency: EUR\nDescription Quantity Unit Price Amount\nMulti Word Product 2 200.00 400.00\nService Item 2 100.00 200.00\nSubtotal: EUR 600.00\nTax: EUR 108.00\nTotal: EUR 708.00",
+  "expected_structured_fields": {
+    "invoice_number": "EXT-110",
+    "vendor_name": "Cedar Office Supplies",
+    "invoice_date": "27/12/2026",
+    "due_date": "10/01/2027",
+    "currency": "EUR",
+    "subtotal": "600.00",
+    "tax_amount": "108.00",
+    "total_amount": "708.00"
+  },
+  "expected_line_items": [
+    {
+      "description": "Multi Word Product",
+      "quantity": "2",
+      "unit_price": "200.00",
+      "amount": "400.00"
+    },
+    {
+      "description": "Service Item",
+      "quantity": "2",
+      "unit_price": "100.00",
+      "amount": "200.00"
+    }
+  ],
+  "expected_validation": {
+    "applicable": true,
+    "financial_valid": true
+  }
+}

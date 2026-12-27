@@ -67,3 +67,31 @@ def validate_document(document_type: str, fields: dict[str, Any]) -> dict[str, A
         "errors": errors,
         "status": status,
     }
+
+
+def validate_line_items(line_items: dict[str, Any], invoice_fields: dict[str, Any]) -> list[str]:
+    warnings: list[str] = []
+    items = line_items.get("items", []) if isinstance(line_items, dict) else []
+    complete_table = bool(line_items.get("complete_table")) if isinstance(line_items, dict) else False
+    amounts = []
+    for index, item in enumerate(items, 1):
+        try:
+            quantity = Decimal(str(item["quantity"])) if item.get("quantity") not in (None, "") else None
+            unit_price = Decimal(str(item["unit_price"])) if item.get("unit_price") not in (None, "") else None
+            amount = Decimal(str(item["amount"])) if item.get("amount") not in (None, "") else None
+        except Exception:
+            warnings.append(f"Line item {index} contains an invalid numeric value.")
+            continue
+        if amount is not None:
+            amounts.append(amount)
+        if complete_table and quantity is not None and unit_price is not None and amount is not None:
+            if abs(quantity * unit_price - amount) > Decimal("0.01"):
+                warnings.append(f"Line item {index} quantity and unit price do not reconcile with amount.")
+    subtotal = invoice_fields.get("subtotal")
+    if complete_table and subtotal is not None and amounts:
+        try:
+            if abs(sum(amounts, Decimal("0")) - Decimal(str(subtotal))) > Decimal("0.01"):
+                warnings.append("Line-item amounts do not reconcile with invoice subtotal.")
+        except Exception:
+            pass
+    return warnings

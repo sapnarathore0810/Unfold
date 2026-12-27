@@ -1,0 +1,22 @@
+{
+  "document_id": "extended_receipt_09",
+  "filename": "extended_receipt_09.png",
+  "document_type": "Receipt",
+  "document_format": "png",
+  "processing_category": "ocr",
+  "condition": "low_contrast",
+  "expected_full_text": "RECEIPT\nMerchant: Fictional Store 8\nReceipt Number: R-508\nTransaction Date: 12/01/2026\nSubtotal: INR 308.00\nTax: INR 62.00\nTotal: INR 370.00",
+  "expected_structured_fields": {
+    "merchant_name": "Fictional Store 8",
+    "receipt_number": "R-508",
+    "transaction_date": "12/01/2026",
+    "subtotal": "308.00",
+    "tax_amount": "62.00",
+    "total_amount": "370.00"
+  },
+  "expected_line_items": [],
+  "expected_validation": {
+    "applicable": false,
+    "financial_valid": true
+  }
+}

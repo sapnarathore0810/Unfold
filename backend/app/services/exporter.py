@@ -39,7 +39,7 @@ def build_json_export(records: list[dict[str, Any]]) -> bytes:
 
 def build_csv_export(records: list[dict[str, Any]]) -> bytes:
     output = io.StringIO()
-    fieldnames = ["filename", "document_type", "review_status"]
+    fieldnames = ["filename", "document_type", "review_status", "line_items_json"]
     for record in records:
         for key in record.get("extracted_fields", {}):
             if key != "source_method" and key not in fieldnames:
@@ -51,6 +51,7 @@ def build_csv_export(records: list[dict[str, Any]]) -> bytes:
             "filename": safe_export_value(record.get("filename")),
             "document_type": safe_export_value(record.get("document_type")),
             "review_status": safe_export_value(record.get("review_status")),
+            "line_items_json": json.dumps(record.get("line_items", []), ensure_ascii=False),
         }
         for key, value in record.get("extracted_fields", {}).items():
             if key != "source_method":
@@ -77,6 +78,25 @@ def build_xlsx_export(records: list[dict[str, Any]]) -> bytes:
     for column_cells in sheet.columns:
         length = min(max(len(str(cell.value or "")) for cell in column_cells) + 2, 60)
         sheet.column_dimensions[column_cells[0].column_letter].width = length
+    line_sheet = workbook.create_sheet("Line Items")
+    line_headers = ["filename", "description", "quantity", "unit_price", "amount",
+                    "tax_rate", "source_page", "source_evidence"]
+    line_sheet.append(line_headers)
+    for record in records:
+        for item in record.get("line_items", []):
+            line_sheet.append([
+                record.get("filename"),
+                safe_export_value(item.get("description")),
+                _xlsx_value(item.get("quantity")),
+                _xlsx_value(item.get("unit_price")),
+                _xlsx_value(item.get("amount")),
+                _xlsx_value(item.get("tax_rate")),
+                item.get("source_page"),
+                safe_export_value(item.get("source_evidence")),
+            ])
+    for column_cells in line_sheet.columns:
+        length = min(max(len(str(cell.value or "")) for cell in column_cells) + 2, 60)
+        line_sheet.column_dimensions[column_cells[0].column_letter].width = length
     output = io.BytesIO()
     workbook.save(output)
     return output.getvalue()

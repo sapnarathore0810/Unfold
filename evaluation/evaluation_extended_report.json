@@ -1,0 +1,2138 @@
+{
+  "dataset": "extended-50",
+  "dataset_size": 50,
+  "dataset_composition": {
+    "digital_pdf_invoices": 15,
+    "scanned_invoices": 15,
+    "receipts": 10,
+    "general_documents": 5,
+    "multipage_or_mixed_documents": 5
+  },
+  "evaluation_timestamp": "2026-12-27T10:36:46.270867+00:00",
+  "evaluation_duration_seconds": 109.16048399999272,
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.11",
+    "packages": {
+      "PyMuPDF": "1.28.2",
+      "opencv-python-headless": "5.1.0.95",
+      "pytesseract": "0.3.13",
+      "Pillow": "12.3.0",
+      "numpy": "2.2.6",
+      "pydantic": "2.14.4",
+      "fastapi": "0.162.5"
+    }
+  },
+  "aggregate_metrics": {
+    "classification": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_category": {
+        "Invoice": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Receipt": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "General document": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "Invoice": {
+          "Invoice": 35,
+          "Receipt": 0,
+          "General document": 0,
+          "__failed__": 0
+        },
+        "Receipt": {
+          "Invoice": 0,
+          "Receipt": 10,
+          "General document": 0,
+          "__failed__": 0
+        },
+        "General document": {
+          "Invoice": 0,
+          "Receipt": 0,
+          "General document": 5,
+          "__failed__": 0
+        }
+      }
+    },
+    "field_extraction": {
+      "counts": {
+        "correct": 323,
+        "incorrect": 7,
+        "missing": 5,
+        "unexpected": 20
+      },
+      "accuracy": 0.9098591549295775,
+      "per_field": {
+        "currency": {
+          "correct": 30,
+          "incorrect": 0,
+          "missing": 0,
+          "unexpected": 15,
+          "support": 30,
+          "accuracy": 0.6666666666666666
+        },
+        "due_date": {
+          "correct": 28,
+          "incorrect": 0,
+          "missing": 2,
+          "unexpected": 0,
+          "support": 30,
+          "accuracy": 0.9333333333333333
+        },
+        "invoice_date": {
+          "correct": 27,
+          "incorrect": 5,
+          "missing": 3,
+          "unexpected": 0,
+          "support": 35,
+          "accuracy": 0.7714285714285715
+        },
+        "invoice_number": {
+          "correct": 35,
+          "incorrect": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "support": 35,
+          "accuracy": 1.0
+        },
+        "subtotal": {
+          "correct": 45,
+          "incorrect": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "support": 45,
+          "accuracy": 1.0
+        },
+        "tax_amount": {
+          "correct": 45,
+          "incorrect": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "support": 45,
+          "accuracy": 1.0
+        },
+        "total_amount": {
+          "correct": 45,
+          "incorrect": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "support": 45,
+          "accuracy": 1.0
+        },
+        "vendor_name": {
+          "correct": 35,
+          "incorrect": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "support": 35,
+          "accuracy": 1.0
+        },
+        "merchant_name": {
+          "correct": 10,
+          "incorrect": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "support": 10,
+          "accuracy": 1.0
+        },
+        "receipt_number": {
+          "correct": 10,
+          "incorrect": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "support": 10,
+          "accuracy": 1.0
+        },
+        "transaction_date": {
+          "correct": 10,
+          "incorrect": 0,
+          "missing": 0,
+          "unexpected": 0,
+          "support": 10,
+          "accuracy": 1.0
+        },
+        "full_text": {
+          "correct": 3,
+          "incorrect": 2,
+          "missing": 0,
+          "unexpected": 0,
+          "support": 5,
+          "accuracy": 0.6
+        },
+        "metadata": {
+          "correct": 0,
+          "incorrect": 0,
+          "missing": 0,
+          "unexpected": 5,
+          "support": 0,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "ocr": {
+      "mean_confidence": 95.4025789251399,
+      "by_condition": {
+        "digital_pdf": {
+          "documents": 23,
+          "mean_cer": 0.026243539100558246,
+          "mean_wer": 0.0
+        },
+        "clean": {
+          "documents": 4,
+          "mean_cer": 0.023974320206164412,
+          "mean_wer": 0.0
+        },
+        "blur": {
+          "documents": 4,
+          "mean_cer": 0.029638344507478077,
+          "mean_wer": 0.0
+        },
+        "noise": {
+          "documents": 4,
+          "mean_cer": 0.027043952881733453,
+          "mean_wer": 0.0
+        },
+        "low_contrast": {
+          "documents": 5,
+          "mean_cer": 0.0255747807432454,
+          "mean_wer": 0.0
+        },
+        "rotated": {
+          "documents": 5,
+          "mean_cer": 0.032534983962167176,
+          "mean_wer": 0.05365853658536586
+        },
+        "mixed_multipage": {
+          "documents": 5,
+          "mean_cer": 0.050335570469798654,
+          "mean_wer": 0.0
+        }
+      }
+    },
+    "processing": {
+      "mean_duration_seconds": 2.1455003860002035,
+      "median_duration_seconds": 0.058260599995264784,
+      "p95_duration_seconds": 5.659520324999901,
+      "success_count": 50,
+      "failure_count": 0,
+      "success_rate": 1.0,
+      "review_rate": 0.08,
+      "method_distribution": {
+        "direct_text": 33,
+        "ocr": 22
+      }
+    },
+    "line_items": {
+      "expected_rows": 65,
+      "predicted_rows": 55,
+      "matched_rows": 35,
+      "exact_row_matches": 35,
+      "unexpected_rows": 20,
+      "missing_rows": 30
+    },
+    "financial_validation": {
+      "ground_truth": {
+        "valid": 33,
+        "invalid": 2
+      },
+      "predicted": {
+        "valid": 33,
+        "invalid": 2
+      },
+      "confusion": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 33,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "documents": [
+    {
+      "document": "extended_digital_invoice_01.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.03558718861209965,
+      "wer": 0.0,
+      "duration_seconds": 0.10697939999226946,
+      "expected_fields": {
+        "invoice_number": "EXT-100",
+        "vendor_name": "Cedar Office Supplies",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "INR",
+        "subtotal": "200.00",
+        "tax_amount": "36.00",
+        "total_amount": "236.00"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-100",
+        "vendor_name": "Cedar Office Supplies",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "INR",
+        "subtotal": "200.00",
+        "tax_amount": "36.00",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "236.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_02.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.036101083032490974,
+      "wer": 0.0,
+      "duration_seconds": 0.048068400006741285,
+      "expected_fields": {
+        "invoice_number": "EXT-101",
+        "vendor_name": "Northstar Systems",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "385.00",
+        "tax_amount": "69.30",
+        "total_amount": "454.30"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-101",
+        "vendor_name": "Northstar Systems",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "385.00",
+        "tax_amount": "69.30",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "454.30",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_03.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.036231884057971016,
+      "wer": 0.0,
+      "duration_seconds": 0.038640300001134165,
+      "expected_fields": {
+        "invoice_number": "EXT-102",
+        "vendor_name": "Bluebird Trading",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "EUR",
+        "subtotal": "480.00",
+        "tax_amount": "86.40",
+        "total_amount": "566.40"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-102",
+        "vendor_name": "Bluebird Trading",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "EUR",
+        "subtotal": "480.00",
+        "tax_amount": "86.40",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "566.40",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_04.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.036231884057971016,
+      "wer": 0.0,
+      "duration_seconds": 0.0421786999941105,
+      "expected_fields": {
+        "invoice_number": "EXT-103",
+        "vendor_name": "Atlas Components",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "GBP",
+        "subtotal": "325.00",
+        "tax_amount": "58.50",
+        "total_amount": "383.50"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-103",
+        "vendor_name": "Atlas Components",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "GBP",
+        "subtotal": "325.00",
+        "tax_amount": "58.50",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "383.50",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_05.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.035842293906810034,
+      "wer": 0.0,
+      "duration_seconds": 0.049429199993028305,
+      "expected_fields": {
+        "invoice_number": "EXT-104",
+        "vendor_name": "Greenfield Services",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "INR",
+        "subtotal": "420.00",
+        "tax_amount": "75.60",
+        "total_amount": "495.60"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-104",
+        "vendor_name": "Greenfield Services",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "INR",
+        "subtotal": "420.00",
+        "tax_amount": "75.60",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "495.60",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_06.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.03546099290780142,
+      "wer": 0.0,
+      "duration_seconds": 0.04174260000581853,
+      "expected_fields": {
+        "invoice_number": "EXT-105",
+        "vendor_name": "Cedar Office Supplies",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "675.00",
+        "tax_amount": "121.50",
+        "total_amount": "796.50"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-105",
+        "vendor_name": "Cedar Office Supplies",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "675.00",
+        "tax_amount": "121.50",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "796.50",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_07.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.036101083032490974,
+      "wer": 0.0,
+      "duration_seconds": 0.03379490000952501,
+      "expected_fields": {
+        "invoice_number": "EXT-106",
+        "vendor_name": "Northstar Systems",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "EUR",
+        "subtotal": "320.00",
+        "tax_amount": "57.60",
+        "total_amount": "377.60"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-106",
+        "vendor_name": "Northstar Systems",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "EUR",
+        "subtotal": "320.00",
+        "tax_amount": "57.60",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "377.60",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_08.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.036101083032490974,
+      "wer": 0.0,
+      "duration_seconds": 0.036433200002647936,
+      "expected_fields": {
+        "invoice_number": "EXT-107",
+        "vendor_name": "Bluebird Trading",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "GBP",
+        "subtotal": "595.00",
+        "tax_amount": "107.10",
+        "total_amount": "702.10"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-107",
+        "vendor_name": "Bluebird Trading",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "GBP",
+        "subtotal": "595.00",
+        "tax_amount": "107.10",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "702.10",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_09.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.036101083032490974,
+      "wer": 0.0,
+      "duration_seconds": 0.05447669999557547,
+      "expected_fields": {
+        "invoice_number": "EXT-108",
+        "vendor_name": "Atlas Components",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "INR",
+        "subtotal": "720.00",
+        "tax_amount": "129.60",
+        "total_amount": "849.60"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-108",
+        "vendor_name": "Atlas Components",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "INR",
+        "subtotal": "720.00",
+        "tax_amount": "129.60",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "849.60",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_10.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.035842293906810034,
+      "wer": 0.0,
+      "duration_seconds": 0.045322300007683225,
+      "expected_fields": {
+        "invoice_number": "EXT-109",
+        "vendor_name": "Greenfield Services",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "475.00",
+        "tax_amount": "85.50",
+        "total_amount": "560.50"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-109",
+        "vendor_name": "Greenfield Services",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "475.00",
+        "tax_amount": "85.50",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "560.50",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_11.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.0353356890459364,
+      "wer": 0.0,
+      "duration_seconds": 0.03463249999913387,
+      "expected_fields": {
+        "invoice_number": "EXT-110",
+        "vendor_name": "Cedar Office Supplies",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "EUR",
+        "subtotal": "600.00",
+        "tax_amount": "108.00",
+        "total_amount": "708.00"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-110",
+        "vendor_name": "Cedar Office Supplies",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "EUR",
+        "subtotal": "600.00",
+        "tax_amount": "108.00",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "708.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_12.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.03571428571428571,
+      "wer": 0.0,
+      "duration_seconds": 0.03653450000274461,
+      "expected_fields": {
+        "invoice_number": "EXT-111",
+        "vendor_name": "Northstar Systems",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "GBP",
+        "subtotal": "945.00",
+        "tax_amount": "170.10",
+        "total_amount": "1115.10"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-111",
+        "vendor_name": "Northstar Systems",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "GBP",
+        "subtotal": "945.00",
+        "tax_amount": "170.10",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "1115.10",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_13.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.036101083032490974,
+      "wer": 0.0,
+      "duration_seconds": 0.09957090001262259,
+      "expected_fields": {
+        "invoice_number": "EXT-112",
+        "vendor_name": "Bluebird Trading",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "INR",
+        "subtotal": "440.00",
+        "tax_amount": "79.20",
+        "total_amount": "519.20"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-112",
+        "vendor_name": "Bluebird Trading",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "INR",
+        "subtotal": "440.00",
+        "tax_amount": "79.20",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "519.20",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_14.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.03597122302158273,
+      "wer": 0.0,
+      "duration_seconds": 0.035589399994933046,
+      "expected_fields": {
+        "invoice_number": "EXT-113",
+        "vendor_name": "Atlas Components",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "805.00",
+        "tax_amount": "144.90",
+        "total_amount": "949.90"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-113",
+        "vendor_name": "Atlas Components",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "805.00",
+        "tax_amount": "144.90",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "949.90",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_digital_invoice_15.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.03546099290780142,
+      "wer": 0.0,
+      "duration_seconds": 0.03874220000579953,
+      "expected_fields": {
+        "invoice_number": "EXT-114",
+        "vendor_name": "Greenfield Services",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "EUR",
+        "subtotal": "960.00",
+        "tax_amount": "172.80",
+        "total_amount": "1133.80"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-114",
+        "vendor_name": "Greenfield Services",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "EUR",
+        "subtotal": "960.00",
+        "tax_amount": "172.80",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "1133.80",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_01.png",
+      "condition": "clean",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.02491103202846975,
+      "wer": 0.0,
+      "duration_seconds": 5.4396999000018695,
+      "expected_fields": {
+        "invoice_number": "EXT-100",
+        "vendor_name": "Cedar Office Supplies",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "INR",
+        "subtotal": "200.00",
+        "tax_amount": "36.00",
+        "total_amount": "236.00"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-100",
+        "vendor_name": "Cedar Office Supplies",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "INR",
+        "subtotal": "200.00",
+        "tax_amount": "36.00",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "236.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_02.png",
+      "condition": "blur",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.032490974729241874,
+      "wer": 0.0,
+      "duration_seconds": 4.9965097999956924,
+      "expected_fields": {
+        "invoice_number": "EXT-101",
+        "vendor_name": "Northstar Systems",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "385.00",
+        "tax_amount": "69.30",
+        "total_amount": "454.30"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-101",
+        "vendor_name": "Northstar Systems",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "385.00",
+        "tax_amount": "69.30",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "454.30",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_03.png",
+      "condition": "noise",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "duration_seconds": 7.602505900009419,
+      "expected_fields": {
+        "invoice_number": "EXT-102",
+        "vendor_name": "Bluebird Trading",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "EUR",
+        "subtotal": "480.00",
+        "tax_amount": "86.40",
+        "total_amount": "566.40"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-102",
+        "vendor_name": "Bluebird Trading",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "EUR",
+        "subtotal": "480.00",
+        "tax_amount": "86.40",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "566.40",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_04.png",
+      "condition": "low_contrast",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "duration_seconds": 5.839373399998294,
+      "expected_fields": {
+        "invoice_number": "EXT-103",
+        "vendor_name": "Atlas Components",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "GBP",
+        "subtotal": "325.00",
+        "tax_amount": "58.50",
+        "total_amount": "383.50"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-103",
+        "vendor_name": "Atlas Components",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "GBP",
+        "subtotal": "325.00",
+        "tax_amount": "58.50",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "383.50",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_05.png",
+      "condition": "rotated",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.04659498207885305,
+      "wer": 0.12195121951219512,
+      "duration_seconds": 7.609570200002054,
+      "expected_fields": {
+        "invoice_number": "EXT-104",
+        "vendor_name": "Greenfield Services",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "INR",
+        "subtotal": "420.00",
+        "tax_amount": "75.60",
+        "total_amount": "495.60"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-104",
+        "vendor_name": "Greenfield Services",
+        "invoice_date": null,
+        "due_date": null,
+        "currency": "INR",
+        "subtotal": "420.00",
+        "tax_amount": "75.60",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "495.60",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_06.png",
+      "condition": "clean",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.024822695035460994,
+      "wer": 0.0,
+      "duration_seconds": 5.234783499996411,
+      "expected_fields": {
+        "invoice_number": "EXT-105",
+        "vendor_name": "Cedar Office Supplies",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "675.00",
+        "tax_amount": "121.50",
+        "total_amount": "796.50"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-105",
+        "vendor_name": "Cedar Office Supplies",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "675.00",
+        "tax_amount": "121.50",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "796.50",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_07.png",
+      "condition": "blur",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.032490974729241874,
+      "wer": 0.0,
+      "duration_seconds": 4.290284500006237,
+      "expected_fields": {
+        "invoice_number": "EXT-106",
+        "vendor_name": "Northstar Systems",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "EUR",
+        "subtotal": "320.00",
+        "tax_amount": "57.60",
+        "total_amount": "377.60"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-106",
+        "vendor_name": "Northstar Systems",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "EUR",
+        "subtotal": "320.00",
+        "tax_amount": "57.60",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "377.60",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_08.png",
+      "condition": "noise",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.02888086642599278,
+      "wer": 0.0,
+      "duration_seconds": 4.787667399999918,
+      "expected_fields": {
+        "invoice_number": "EXT-107",
+        "vendor_name": "Bluebird Trading",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "GBP",
+        "subtotal": "595.00",
+        "tax_amount": "107.10",
+        "total_amount": "702.10"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-107",
+        "vendor_name": "Bluebird Trading",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "GBP",
+        "subtotal": "595.00",
+        "tax_amount": "107.10",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "702.10",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_09.png",
+      "condition": "low_contrast",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.02888086642599278,
+      "wer": 0.0,
+      "duration_seconds": 4.963535200004117,
+      "expected_fields": {
+        "invoice_number": "EXT-108",
+        "vendor_name": "Atlas Components",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "INR",
+        "subtotal": "720.00",
+        "tax_amount": "129.60",
+        "total_amount": "849.60"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-108",
+        "vendor_name": "Atlas Components",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "INR",
+        "subtotal": "720.00",
+        "tax_amount": "129.60",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "849.60",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_10.png",
+      "condition": "rotated",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.035842293906810034,
+      "wer": 0.07317073170731707,
+      "duration_seconds": 4.318918699995265,
+      "expected_fields": {
+        "invoice_number": "EXT-109",
+        "vendor_name": "Greenfield Services",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "475.00",
+        "tax_amount": "85.50",
+        "total_amount": "560.50"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-109",
+        "vendor_name": "Greenfield Services",
+        "invoice_date": null,
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "475.00",
+        "tax_amount": "85.50",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "560.50",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_11.png",
+      "condition": "clean",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.024734982332155476,
+      "wer": 0.0,
+      "duration_seconds": 4.352153800005908,
+      "expected_fields": {
+        "invoice_number": "EXT-110",
+        "vendor_name": "Cedar Office Supplies",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "EUR",
+        "subtotal": "600.00",
+        "tax_amount": "108.00",
+        "total_amount": "708.00"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-110",
+        "vendor_name": "Cedar Office Supplies",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "EUR",
+        "subtotal": "600.00",
+        "tax_amount": "108.00",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "708.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_12.png",
+      "condition": "blur",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.03214285714285714,
+      "wer": 0.0,
+      "duration_seconds": 4.772765300003812,
+      "expected_fields": {
+        "invoice_number": "EXT-111",
+        "vendor_name": "Northstar Systems",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "GBP",
+        "subtotal": "945.00",
+        "tax_amount": "170.10",
+        "total_amount": "1115.10"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-111",
+        "vendor_name": "Northstar Systems",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "GBP",
+        "subtotal": "945.00",
+        "tax_amount": "170.10",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "1115.10",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_13.png",
+      "condition": "noise",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.02888086642599278,
+      "wer": 0.0,
+      "duration_seconds": 4.877110600005835,
+      "expected_fields": {
+        "invoice_number": "EXT-112",
+        "vendor_name": "Bluebird Trading",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "INR",
+        "subtotal": "440.00",
+        "tax_amount": "79.20",
+        "total_amount": "519.20"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-112",
+        "vendor_name": "Bluebird Trading",
+        "invoice_date": "2026-12-27",
+        "due_date": "2027-01-10",
+        "currency": "INR",
+        "subtotal": "440.00",
+        "tax_amount": "79.20",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "519.20",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_14.png",
+      "condition": "low_contrast",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.02877697841726619,
+      "wer": 0.0,
+      "duration_seconds": 4.571390700002667,
+      "expected_fields": {
+        "invoice_number": "EXT-113",
+        "vendor_name": "Atlas Components",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "805.00",
+        "tax_amount": "144.90",
+        "total_amount": "949.90"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-113",
+        "vendor_name": "Atlas Components",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "805.00",
+        "tax_amount": "144.90",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "949.90",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_scanned_invoice_15.png",
+      "condition": "rotated",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.03900709219858156,
+      "wer": 0.07317073170731707,
+      "duration_seconds": 3.917748299994855,
+      "expected_fields": {
+        "invoice_number": "EXT-114",
+        "vendor_name": "Greenfield Services",
+        "invoice_date": "27/12/2026",
+        "due_date": "10/01/2027",
+        "currency": "EUR",
+        "subtotal": "960.00",
+        "tax_amount": "172.80",
+        "total_amount": "1133.80"
+      },
+      "predicted_fields": {
+        "invoice_number": "EXT-114",
+        "vendor_name": "Greenfield Services",
+        "invoice_date": null,
+        "due_date": null,
+        "currency": "EUR",
+        "subtotal": "960.00",
+        "tax_amount": "172.80",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "1133.80",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_receipt_01.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Receipt",
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "cer": 0.007142857142857143,
+      "wer": 0.0,
+      "duration_seconds": 0.062044499994954094,
+      "expected_fields": {
+        "merchant_name": "Fictional Store 0",
+        "receipt_number": "R-500",
+        "transaction_date": "12/01/2026",
+        "subtotal": "300.00",
+        "tax_amount": "54.00",
+        "total_amount": "354.00"
+      },
+      "predicted_fields": {
+        "merchant_name": "Fictional Store 0",
+        "receipt_number": "R-500",
+        "transaction_date": "2026-01-12",
+        "currency": "INR",
+        "subtotal": "300.00",
+        "tax_amount": "54.00",
+        "total_amount": "354.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_receipt_02.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Receipt",
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "cer": 0.007142857142857143,
+      "wer": 0.0,
+      "duration_seconds": 0.034166700002970174,
+      "expected_fields": {
+        "merchant_name": "Fictional Store 1",
+        "receipt_number": "R-501",
+        "transaction_date": "2026-02-14",
+        "subtotal": "301.00",
+        "tax_amount": "55.00",
+        "total_amount": "356.00"
+      },
+      "predicted_fields": {
+        "merchant_name": "Fictional Store 1",
+        "receipt_number": "R-501",
+        "transaction_date": "2026-02-14",
+        "currency": "INR",
+        "subtotal": "301.00",
+        "tax_amount": "55.00",
+        "total_amount": "356.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_receipt_03.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Receipt",
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "cer": 0.007142857142857143,
+      "wer": 0.0,
+      "duration_seconds": 0.031461100006708875,
+      "expected_fields": {
+        "merchant_name": "Fictional Store 2",
+        "receipt_number": "R-502",
+        "transaction_date": "12/01/2026",
+        "subtotal": "302.00",
+        "tax_amount": "56.00",
+        "total_amount": "358.00"
+      },
+      "predicted_fields": {
+        "merchant_name": "Fictional Store 2",
+        "receipt_number": "R-502",
+        "transaction_date": "2026-01-12",
+        "currency": "INR",
+        "subtotal": "302.00",
+        "tax_amount": "56.00",
+        "total_amount": "358.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_receipt_04.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Receipt",
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "cer": 0.007142857142857143,
+      "wer": 0.0,
+      "duration_seconds": 0.03467709998949431,
+      "expected_fields": {
+        "merchant_name": "Fictional Store 3",
+        "receipt_number": "R-503",
+        "transaction_date": "2026-02-14",
+        "subtotal": "303.00",
+        "tax_amount": "57.00",
+        "total_amount": "360.00"
+      },
+      "predicted_fields": {
+        "merchant_name": "Fictional Store 3",
+        "receipt_number": "R-503",
+        "transaction_date": "2026-02-14",
+        "currency": "INR",
+        "subtotal": "303.00",
+        "tax_amount": "57.00",
+        "total_amount": "360.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_receipt_05.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "Receipt",
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "cer": 0.007142857142857143,
+      "wer": 0.0,
+      "duration_seconds": 0.03585080000630114,
+      "expected_fields": {
+        "merchant_name": "Fictional Store 4",
+        "receipt_number": "R-504",
+        "transaction_date": "12/01/2026",
+        "subtotal": "304.00",
+        "tax_amount": "58.00",
+        "total_amount": "362.00"
+      },
+      "predicted_fields": {
+        "merchant_name": "Fictional Store 4",
+        "receipt_number": "R-504",
+        "transaction_date": "2026-01-12",
+        "currency": "INR",
+        "subtotal": "304.00",
+        "tax_amount": "58.00",
+        "total_amount": "362.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_receipt_06.png",
+      "condition": "clean",
+      "expected_category": "Receipt",
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "cer": 0.02142857142857143,
+      "wer": 0.0,
+      "duration_seconds": 4.5987448999949265,
+      "expected_fields": {
+        "merchant_name": "Fictional Store 5",
+        "receipt_number": "R-505",
+        "transaction_date": "2026-02-14",
+        "subtotal": "305.00",
+        "tax_amount": "59.00",
+        "total_amount": "364.00"
+      },
+      "predicted_fields": {
+        "merchant_name": "Fictional Store 5",
+        "receipt_number": "R-505",
+        "transaction_date": "2026-02-14",
+        "currency": "INR",
+        "subtotal": "305.00",
+        "tax_amount": "59.00",
+        "total_amount": "364.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_receipt_07.png",
+      "condition": "blur",
+      "expected_category": "Receipt",
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "cer": 0.02142857142857143,
+      "wer": 0.0,
+      "duration_seconds": 3.679922399998759,
+      "expected_fields": {
+        "merchant_name": "Fictional Store 6",
+        "receipt_number": "R-506",
+        "transaction_date": "12/01/2026",
+        "subtotal": "306.00",
+        "tax_amount": "60.00",
+        "total_amount": "366.00"
+      },
+      "predicted_fields": {
+        "merchant_name": "Fictional Store 6",
+        "receipt_number": "R-506",
+        "transaction_date": "2026-01-12",
+        "currency": "INR",
+        "subtotal": "306.00",
+        "tax_amount": "60.00",
+        "total_amount": "366.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_receipt_08.png",
+      "condition": "noise",
+      "expected_category": "Receipt",
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "cer": 0.02142857142857143,
+      "wer": 0.0,
+      "duration_seconds": 4.650447299994994,
+      "expected_fields": {
+        "merchant_name": "Fictional Store 7",
+        "receipt_number": "R-507",
+        "transaction_date": "2026-02-14",
+        "subtotal": "307.00",
+        "tax_amount": "61.00",
+        "total_amount": "368.00"
+      },
+      "predicted_fields": {
+        "merchant_name": "Fictional Store 7",
+        "receipt_number": "R-507",
+        "transaction_date": "2026-02-14",
+        "currency": "INR",
+        "subtotal": "307.00",
+        "tax_amount": "61.00",
+        "total_amount": "368.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_receipt_09.png",
+      "condition": "low_contrast",
+      "expected_category": "Receipt",
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "cer": 0.02142857142857143,
+      "wer": 0.0,
+      "duration_seconds": 4.175909700003103,
+      "expected_fields": {
+        "merchant_name": "Fictional Store 8",
+        "receipt_number": "R-508",
+        "transaction_date": "12/01/2026",
+        "subtotal": "308.00",
+        "tax_amount": "62.00",
+        "total_amount": "370.00"
+      },
+      "predicted_fields": {
+        "merchant_name": "Fictional Store 8",
+        "receipt_number": "R-508",
+        "transaction_date": "2026-01-12",
+        "currency": "INR",
+        "subtotal": "308.00",
+        "tax_amount": "62.00",
+        "total_amount": "370.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_receipt_10.png",
+      "condition": "rotated",
+      "expected_category": "Receipt",
+      "predicted_category": "Receipt",
+      "status": "success",
+      "error": null,
+      "cer": 0.02142857142857143,
+      "wer": 0.0,
+      "duration_seconds": 3.88159760000417,
+      "expected_fields": {
+        "merchant_name": "Fictional Store 9",
+        "receipt_number": "R-509",
+        "transaction_date": "2026-02-14",
+        "subtotal": "309.00",
+        "tax_amount": "63.00",
+        "total_amount": "372.00"
+      },
+      "predicted_fields": {
+        "merchant_name": "Fictional Store 9",
+        "receipt_number": "R-509",
+        "transaction_date": "2026-02-14",
+        "currency": "INR",
+        "subtotal": "309.00",
+        "tax_amount": "63.00",
+        "total_amount": "372.00",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_general_01.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "General document",
+      "predicted_category": "General document",
+      "status": "success",
+      "error": null,
+      "cer": 0.009900990099009901,
+      "wer": 0.0,
+      "duration_seconds": 0.036332499992568046,
+      "expected_fields": {
+        "full_text": "General Document\nProject memorandum 0\nOperations reviewed the schedule and requested a status update."
+      },
+      "predicted_fields": {
+        "full_text": "General Document\nProject memorandum 0\nOperations reviewed the schedule and requested a status update.\n",
+        "metadata": {},
+        "source_method": "full-text retention"
+      }
+    },
+    {
+      "document": "extended_general_02.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "General document",
+      "predicted_category": "General document",
+      "status": "success",
+      "error": null,
+      "cer": 0.009900990099009901,
+      "wer": 0.0,
+      "duration_seconds": 0.029589999991003424,
+      "expected_fields": {
+        "full_text": "General Document\nProject memorandum 1\nOperations reviewed the schedule and requested a status update."
+      },
+      "predicted_fields": {
+        "full_text": "General Document\nProject memorandum 1\nOperations reviewed the schedule and requested a status update.\n",
+        "metadata": {},
+        "source_method": "full-text retention"
+      }
+    },
+    {
+      "document": "extended_general_03.pdf",
+      "condition": "digital_pdf",
+      "expected_category": "General document",
+      "predicted_category": "General document",
+      "status": "success",
+      "error": null,
+      "cer": 0.009900990099009901,
+      "wer": 0.0,
+      "duration_seconds": 0.030959899988374673,
+      "expected_fields": {
+        "full_text": "General Document\nProject memorandum 2\nOperations reviewed the schedule and requested a status update."
+      },
+      "predicted_fields": {
+        "full_text": "General Document\nProject memorandum 2\nOperations reviewed the schedule and requested a status update.\n",
+        "metadata": {},
+        "source_method": "full-text retention"
+      }
+    },
+    {
+      "document": "extended_general_04.png",
+      "condition": "low_contrast",
+      "expected_category": "General document",
+      "predicted_category": "General document",
+      "status": "success",
+      "error": null,
+      "cer": 0.019801980198019802,
+      "wer": 0.0,
+      "duration_seconds": 3.6504228000121657,
+      "expected_fields": {
+        "full_text": "General Document\nProject memorandum 3\nOperations reviewed the schedule and requested a status update."
+      },
+      "predicted_fields": {
+        "full_text": "General Document\n\nProject memorandum 3\n\nOperations reviewed the schedule and requested a status update.",
+        "metadata": {},
+        "source_method": "full-text retention"
+      }
+    },
+    {
+      "document": "extended_general_05.png",
+      "condition": "rotated",
+      "expected_category": "General document",
+      "predicted_category": "General document",
+      "status": "success",
+      "error": null,
+      "cer": 0.019801980198019802,
+      "wer": 0.0,
+      "duration_seconds": 3.810564700004761,
+      "expected_fields": {
+        "full_text": "General Document\nProject memorandum 4\nOperations reviewed the schedule and requested a status update."
+      },
+      "predicted_fields": {
+        "full_text": "General Document\n\nProject memorandum 4\n\nOperations reviewed the schedule and requested a status update.",
+        "metadata": {},
+        "source_method": "full-text retention"
+      }
+    },
+    {
+      "document": "extended_mixed_01.pdf",
+      "condition": "mixed_multipage",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.050335570469798654,
+      "wer": 0.0,
+      "duration_seconds": 0.04594159999396652,
+      "expected_fields": {
+        "invoice_number": "MIX-700",
+        "vendor_name": "Mixed Layout Company 0",
+        "invoice_date": "05.03.2026",
+        "due_date": null,
+        "currency": null,
+        "subtotal": "125.00",
+        "tax_amount": "22.50",
+        "total_amount": "147.50"
+      },
+      "predicted_fields": {
+        "invoice_number": "MIX-700",
+        "vendor_name": "Mixed Layout Company 0",
+        "invoice_date": "2026-03-05",
+        "due_date": null,
+        "currency": "INR",
+        "subtotal": "125.00",
+        "tax_amount": "22.50",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "147.50",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_mixed_02.pdf",
+      "condition": "mixed_multipage",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.050335570469798654,
+      "wer": 0.0,
+      "duration_seconds": 0.0414500000042608,
+      "expected_fields": {
+        "invoice_number": "MIX-701",
+        "vendor_name": "Mixed Layout Company 1",
+        "invoice_date": "05.03.2026",
+        "due_date": null,
+        "currency": null,
+        "subtotal": "125.00",
+        "tax_amount": "22.50",
+        "total_amount": "147.50"
+      },
+      "predicted_fields": {
+        "invoice_number": "MIX-701",
+        "vendor_name": "Mixed Layout Company 1",
+        "invoice_date": "2026-03-05",
+        "due_date": null,
+        "currency": "INR",
+        "subtotal": "125.00",
+        "tax_amount": "22.50",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "147.50",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_mixed_03.pdf",
+      "condition": "mixed_multipage",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.050335570469798654,
+      "wer": 0.0,
+      "duration_seconds": 0.040164599995478056,
+      "expected_fields": {
+        "invoice_number": "MIX-702",
+        "vendor_name": "Mixed Layout Company 2",
+        "invoice_date": "05.03.2026",
+        "due_date": null,
+        "currency": null,
+        "subtotal": "125.00",
+        "tax_amount": "22.50",
+        "total_amount": "147.50"
+      },
+      "predicted_fields": {
+        "invoice_number": "MIX-702",
+        "vendor_name": "Mixed Layout Company 2",
+        "invoice_date": "2026-03-05",
+        "due_date": null,
+        "currency": "INR",
+        "subtotal": "125.00",
+        "tax_amount": "22.50",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "147.50",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_mixed_04.pdf",
+      "condition": "mixed_multipage",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.050335570469798654,
+      "wer": 0.0,
+      "duration_seconds": 0.05134229999384843,
+      "expected_fields": {
+        "invoice_number": "MIX-703",
+        "vendor_name": "Mixed Layout Company 3",
+        "invoice_date": "05.03.2026",
+        "due_date": null,
+        "currency": null,
+        "subtotal": "125.00",
+        "tax_amount": "22.50",
+        "total_amount": "147.50"
+      },
+      "predicted_fields": {
+        "invoice_number": "MIX-703",
+        "vendor_name": "Mixed Layout Company 3",
+        "invoice_date": "2026-03-05",
+        "due_date": null,
+        "currency": "INR",
+        "subtotal": "125.00",
+        "tax_amount": "22.50",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "147.50",
+        "source_method": "regex and contextual keyword matching"
+      }
+    },
+    {
+      "document": "extended_mixed_05.pdf",
+      "condition": "mixed_multipage",
+      "expected_category": "Invoice",
+      "predicted_category": "Invoice",
+      "status": "success",
+      "error": null,
+      "cer": 0.050335570469798654,
+      "wer": 0.0,
+      "duration_seconds": 0.037276399991242215,
+      "expected_fields": {
+        "invoice_number": "MIX-704",
+        "vendor_name": "Mixed Layout Company 4",
+        "invoice_date": "05.03.2026",
+        "due_date": null,
+        "currency": null,
+        "subtotal": "125.00",
+        "tax_amount": "22.50",
+        "total_amount": "147.50"
+      },
+      "predicted_fields": {
+        "invoice_number": "MIX-704",
+        "vendor_name": "Mixed Layout Company 4",
+        "invoice_date": "2026-03-05",
+        "due_date": null,
+        "currency": "INR",
+        "subtotal": "125.00",
+        "tax_amount": "22.50",
+        "gst_number": null,
+        "discount": null,
+        "total_amount": "147.50",
+        "source_method": "regex and contextual keyword matching"
+      }
+    }
+  ],
+  "failures": [],
+  "preprocessing_benchmark": [
+    {
+      "document": "extended_scanned_invoice_01.png",
+      "method": "original",
+      "cer": 0.02491103202846975,
+      "wer": 0.0,
+      "ocr_confidence": 95.30952380952381,
+      "duration_seconds": 1.777197100003832
+    },
+    {
+      "document": "extended_scanned_invoice_01.png",
+      "method": "grayscale",
+      "cer": 0.02491103202846975,
+      "wer": 0.0,
+      "ocr_confidence": 95.30952380952381,
+      "duration_seconds": 1.3467623999895295
+    },
+    {
+      "document": "extended_scanned_invoice_01.png",
+      "method": "denoising",
+      "cer": 0.02491103202846975,
+      "wer": 0.0,
+      "ocr_confidence": 95.28571428571429,
+      "duration_seconds": 3.900132399998256
+    },
+    {
+      "document": "extended_scanned_invoice_01.png",
+      "method": "contrast",
+      "cer": 0.02491103202846975,
+      "wer": 0.0,
+      "ocr_confidence": 95.21428571428571,
+      "duration_seconds": 1.3602994999964722
+    },
+    {
+      "document": "extended_scanned_invoice_01.png",
+      "method": "adaptive_threshold",
+      "cer": 0.02491103202846975,
+      "wer": 0.0,
+      "ocr_confidence": 95.47619047619048,
+      "duration_seconds": 1.392403200006811
+    },
+    {
+      "document": "extended_scanned_invoice_01.png",
+      "method": "existing",
+      "cer": 0.02491103202846975,
+      "wer": 0.0,
+      "ocr_confidence": 95.38095238095238,
+      "duration_seconds": 4.230534600006649
+    },
+    {
+      "document": "extended_scanned_invoice_02.png",
+      "method": "original",
+      "cer": 0.02888086642599278,
+      "wer": 0.0,
+      "ocr_confidence": 95.53658536585365,
+      "duration_seconds": 1.7306590999942273
+    },
+    {
+      "document": "extended_scanned_invoice_02.png",
+      "method": "grayscale",
+      "cer": 0.02888086642599278,
+      "wer": 0.0,
+      "ocr_confidence": 95.53658536585365,
+      "duration_seconds": 1.270298699993873
+    },
+    {
+      "document": "extended_scanned_invoice_02.png",
+      "method": "denoising",
+      "cer": 0.02888086642599278,
+      "wer": 0.0,
+      "ocr_confidence": 95.60975609756098,
+      "duration_seconds": 3.447890399998869
+    },
+    {
+      "document": "extended_scanned_invoice_02.png",
+      "method": "contrast",
+      "cer": 0.032490974729241874,
+      "wer": 0.0,
+      "ocr_confidence": 95.5609756097561,
+      "duration_seconds": 1.32672559999628
+    },
+    {
+      "document": "extended_scanned_invoice_02.png",
+      "method": "adaptive_threshold",
+      "cer": 0.02888086642599278,
+      "wer": 0.0,
+      "ocr_confidence": 95.02439024390245,
+      "duration_seconds": 1.3335713999986183
+    },
+    {
+      "document": "extended_scanned_invoice_02.png",
+      "method": "existing",
+      "cer": 0.032490974729241874,
+      "wer": 0.0,
+      "ocr_confidence": 95.46341463414635,
+      "duration_seconds": 3.305689300002996
+    },
+    {
+      "document": "extended_scanned_invoice_03.png",
+      "method": "original",
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "ocr_confidence": 95.48780487804878,
+      "duration_seconds": 3.775930400006473
+    },
+    {
+      "document": "extended_scanned_invoice_03.png",
+      "method": "grayscale",
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "ocr_confidence": 95.4390243902439,
+      "duration_seconds": 1.8661206999968272
+    },
+    {
+      "document": "extended_scanned_invoice_03.png",
+      "method": "denoising",
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "ocr_confidence": 95.48780487804878,
+      "duration_seconds": 4.05388999999559
+    },
+    {
+      "document": "extended_scanned_invoice_03.png",
+      "method": "contrast",
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "ocr_confidence": 95.46341463414635,
+      "duration_seconds": 2.082558899986907
+    },
+    {
+      "document": "extended_scanned_invoice_03.png",
+      "method": "adaptive_threshold",
+      "cer": 0.9094202898550725,
+      "wer": 0.9512195121951219,
+      "ocr_confidence": 60.833333333333336,
+      "duration_seconds": 50.5684986999986
+    },
+    {
+      "document": "extended_scanned_invoice_03.png",
+      "method": "existing",
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "ocr_confidence": 95.41463414634147,
+      "duration_seconds": 3.890925600004266
+    },
+    {
+      "document": "extended_scanned_invoice_04.png",
+      "method": "original",
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "ocr_confidence": 95.26829268292683,
+      "duration_seconds": 1.4489793999964604
+    },
+    {
+      "document": "extended_scanned_invoice_04.png",
+      "method": "grayscale",
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "ocr_confidence": 95.26829268292683,
+      "duration_seconds": 1.2212662999954773
+    },
+    {
+      "document": "extended_scanned_invoice_04.png",
+      "method": "denoising",
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "ocr_confidence": 95.26829268292683,
+      "duration_seconds": 3.350590200003353
+    },
+    {
+      "document": "extended_scanned_invoice_04.png",
+      "method": "contrast",
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "ocr_confidence": 95.36585365853658,
+      "duration_seconds": 1.3435233999916818
+    },
+    {
+      "document": "extended_scanned_invoice_04.png",
+      "method": "adaptive_threshold",
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "ocr_confidence": 95.46341463414635,
+      "duration_seconds": 1.4252100000012433
+    },
+    {
+      "document": "extended_scanned_invoice_04.png",
+      "method": "existing",
+      "cer": 0.028985507246376812,
+      "wer": 0.0,
+      "ocr_confidence": 95.14634146341463,
+      "duration_seconds": 3.4227322999940952
+    },
+    {
+      "document": "extended_scanned_invoice_05.png",
+      "method": "original",
+      "cer": 0.043010752688172046,
+      "wer": 0.0975609756097561,
+      "ocr_confidence": 94.14285714285714,
+      "duration_seconds": 1.655332800000906
+    },
+    {
+      "document": "extended_scanned_invoice_05.png",
+      "method": "grayscale",
+      "cer": 0.043010752688172046,
+      "wer": 0.0975609756097561,
+      "ocr_confidence": 94.14285714285714,
+      "duration_seconds": 1.275018700005603
+    },
+    {
+      "document": "extended_scanned_invoice_05.png",
+      "method": "denoising",
+      "cer": 0.04659498207885305,
+      "wer": 0.12195121951219512,
+      "ocr_confidence": 94.33333333333333,
+      "duration_seconds": 3.3061942999920575
+    },
+    {
+      "document": "extended_scanned_invoice_05.png",
+      "method": "contrast",
+      "cer": 0.04659498207885305,
+      "wer": 0.12195121951219512,
+      "ocr_confidence": 94.21428571428571,
+      "duration_seconds": 1.20592530000431
+    },
+    {
+      "document": "extended_scanned_invoice_05.png",
+      "method": "adaptive_threshold",
+      "cer": 0.04659498207885305,
+      "wer": 0.12195121951219512,
+      "ocr_confidence": 94.07142857142857,
+      "duration_seconds": 1.1810270999994827
+    },
+    {
+      "document": "extended_scanned_invoice_05.png",
+      "method": "existing",
+      "cer": 0.04659498207885305,
+      "wer": 0.12195121951219512,
+      "ocr_confidence": 94.14285714285714,
+      "duration_seconds": 3.977921100013191
+    },
+    {
+      "document": "extended_scanned_invoice_06.png",
+      "method": "original",
+      "cer": 0.024822695035460994,
+      "wer": 0.0,
+      "ocr_confidence": 95.45238095238095,
+      "duration_seconds": 1.7702117000008002
+    },
+    {
+      "document": "extended_scanned_invoice_06.png",
+      "method": "grayscale",
+      "cer": 0.024822695035460994,
+      "wer": 0.0,
+      "ocr_confidence": 95.45238095238095,
+      "duration_seconds": 1.2643011000036495
+    },
+    {
+      "document": "extended_scanned_invoice_06.png",
+      "method": "denoising",
+      "cer": 0.024822695035460994,
+      "wer": 0.0,
+      "ocr_confidence": 95.5,
+      "duration_seconds": 3.917259499998181
+    },
+    {
+      "document": "extended_scanned_invoice_06.png",
+      "method": "contrast",
+      "cer": 0.024822695035460994,
+      "wer": 0.0,
+      "ocr_confidence": 95.5952380952381,
+      "duration_seconds": 1.3132286999898497
+    },
+    {
+      "document": "extended_scanned_invoice_06.png",
+      "method": "adaptive_threshold",
+      "cer": 0.024822695035460994,
+      "wer": 0.0,
+      "ocr_confidence": 95.5,
+      "duration_seconds": 1.3956756999978097
+    },
+    {
+      "document": "extended_scanned_invoice_06.png",
+      "method": "existing",
+      "cer": 0.024822695035460994,
+      "wer": 0.0,
+      "ocr_confidence": 95.5952380952381,
+      "duration_seconds": 3.435057599999709
+    }
+  ],
+  "limitations": [
+    "Synthetic dataset",
+    "Controlled layouts",
+    "Not a real-world production benchmark",
+    "Preprocessing benchmark is a small controlled subset"
+  ]
+}

@@ -106,4 +106,7 @@ def recognize_image(
         "average_confidence": average_confidence,
         "duration_seconds": duration,
         "page_number": page_number,
+        "image_width": int(image.shape[1]),
+        "image_height": int(image.shape[0]),
+        "coordinate_space": "ocr_input_pixels",
     }

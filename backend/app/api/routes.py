@@ -5,11 +5,15 @@ import json
 import mimetypes
 import uuid
 import threading
+import shutil
+from functools import partial
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 import anyio
+import cv2
+import numpy as np
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
@@ -18,6 +22,7 @@ from ..database.database import Database
 from ..schemas.document import InvoiceExtraction, ReceiptExtraction
 from ..services.document_pipeline import process_document
 from ..services.exporter import build_csv_export, build_json_export, build_xlsx_export
+from ..services.image_processor import load_image, preprocess_image, render_pdf_page
 from ..services.validator import validate_document
 
 
@@ -36,11 +41,15 @@ def json_load(value: str | None, default: Any) -> Any:
 
 class ReviewRequest(BaseModel):
     corrected_fields: dict[str, Any]
+    line_items: list[dict[str, Any]] | None = None
 
 
-def create_router(database: Database, upload_dir: Path, max_upload_bytes: int) -> APIRouter:
+def create_router(database: Database, upload_dir: Path, max_upload_bytes: int,
+                  inspection_dir: Path | None = None) -> APIRouter:
     router = APIRouter()
     upload_dir.mkdir(parents=True, exist_ok=True)
+    inspection_dir = inspection_dir or upload_dir.parent / "inspection"
+    inspection_dir.mkdir(parents=True, exist_ok=True)
     processing_state_lock = threading.Lock()
     processing_ids: set[int] = set()
     processing_semaphore = threading.Semaphore(2)
@@ -87,9 +96,21 @@ def create_router(database: Database, upload_dir: Path, max_upload_bytes: int) -
             "ocr_confidence": document["ocr_confidence"],
             "original_extraction": json_load(document["original_extraction"], None),
             "corrected_extraction": json_load(document["corrected_extraction"], None),
+            "latest_extraction": json_load(document["latest_extraction"], None),
+            "effective_extraction": json_load(
+                document["corrected_extraction"] or document["latest_extraction"]
+                or document["original_extraction"], None
+            ),
             "validation": json_load(document["validation_result"], None),
             "processing_result": processing,
             "safe_error": document["safe_error"],
+            "original_line_items": json_load(document["original_line_items"], None),
+            "corrected_line_items": json_load(document["corrected_line_items"], None),
+            "latest_line_items": json_load(document["latest_line_items"], None),
+            "effective_line_items": json_load(
+                document["corrected_line_items"] or document["latest_line_items"]
+                or document["original_line_items"], None
+            ),
         }
 
     @router.get("/health")
@@ -141,7 +162,11 @@ def create_router(database: Database, upload_dir: Path, max_upload_bytes: int) -
             acquired = acquire_processing(document_id)
             if not acquired:
                 raise HTTPException(status_code=409, detail="Document is already being processed.")
-            result = await anyio.to_thread.run_sync(process_document, stored_path)
+            result = await anyio.to_thread.run_sync(
+                partial(process_document, stored_path,
+                        inspection_dir=inspection_dir,
+                        inspection_key=stored_filename)
+            )
             processing = result
             page_conf = [p.get("ocr_confidence") for p in processing["pages"]]
             available_conf = [v for v in page_conf if v is not None]
@@ -153,12 +178,18 @@ def create_router(database: Database, upload_dir: Path, max_upload_bytes: int) -
                 connection.execute(
                     """UPDATE documents SET document_type=?, page_count=?, processing_status=?,
                     processing_duration=?, ocr_confidence=?, original_text=?, original_extraction=COALESCE(original_extraction, ?),
-                    validation_result=?, processing_result=?, updated_timestamp=?, safe_error=NULL
+                    latest_extraction=?,
+                    validation_result=?, processing_result=?, original_line_items=COALESCE(original_line_items, ?),
+                    latest_line_items=?,
+                    updated_timestamp=?, safe_error=NULL
                     WHERE id=?""",
                     (classification["document_type"], processing["metadata"]["page_count"],
                      validation["status"], processing["metadata"]["overall_duration_seconds"], confidence,
                      processing["combined_text"], json.dumps(processing["extracted_fields"]),
-                     json.dumps(validation), json.dumps(processing), now, document_id),
+                     json.dumps(processing["extracted_fields"]),
+                     json.dumps(validation), json.dumps(processing),
+                     json.dumps(processing.get("line_items", {})),
+                     json.dumps(processing.get("line_items", {})), now, document_id),
                 )
         except HTTPException:
             raise
@@ -224,6 +255,9 @@ def create_router(database: Database, upload_dir: Path, max_upload_bytes: int) -
         path = upload_dir / document["stored_filename"]
         if path.exists():
             path.unlink()
+        derived = inspection_dir / document["stored_filename"]
+        if derived.exists():
+            shutil.rmtree(derived)
         with database.connect() as connection:
             connection.execute("DELETE FROM documents WHERE id = ?", (document_id,))
         return Response(status_code=204)
@@ -244,6 +278,96 @@ def create_router(database: Database, upload_dir: Path, max_upload_bytes: int) -
             raise HTTPException(status_code=404, detail="Stored document not found.")
         return FileResponse(path, filename=document["original_filename"])
 
+    @router.get("/documents/{document_id}/ocr/{page_number}")
+    def ocr_inspection(document_id: int, page_number: int) -> dict[str, Any]:
+        document = get_document(document_id)
+        processing = json_load(document["processing_result"], {})
+        page = next((p for p in processing.get("pages", [])
+                     if p.get("page_number") == page_number), None)
+        if page is None:
+            raise HTTPException(status_code=404, detail="Page not found.")
+        if page.get("processing_method") != "ocr":
+            raise HTTPException(status_code=409, detail="Page did not use OCR.")
+        image_path = inspection_dir / document["stored_filename"] / f"ocr_page_{page_number}.png"
+        if not image_path.exists():
+            raise HTTPException(status_code=404, detail="OCR inspection image unavailable.")
+        return {
+            "page_number": page_number,
+            "image_width": page.get("ocr_image_width"),
+            "image_height": page.get("ocr_image_height"),
+            "coordinate_space": page.get("coordinate_space"),
+            "bounding_boxes": page.get("bounding_boxes", []),
+            "image_url": f"/api/v1/documents/{document_id}/ocr/{page_number}/image",
+        }
+
+    @router.get("/documents/{document_id}/ocr/{page_number}/image")
+    def ocr_inspection_image(document_id: int, page_number: int) -> FileResponse:
+        document = get_document(document_id)
+        if page_number < 1:
+            raise HTTPException(status_code=404, detail="Page not found.")
+        image_path = inspection_dir / document["stored_filename"] / f"ocr_page_{page_number}.png"
+        if not image_path.exists():
+            raise HTTPException(status_code=404, detail="OCR inspection image unavailable.")
+        return FileResponse(image_path, media_type="image/png")
+
+    @router.get("/documents/{document_id}/preprocessing/{page_number}")
+    def preprocessing_inspection(document_id: int, page_number: int) -> dict[str, Any]:
+        document = get_document(document_id)
+        source_path = upload_dir / document["stored_filename"]
+        if page_number < 1:
+            raise HTTPException(status_code=404, detail="Page not found.")
+        try:
+            if source_path.suffix.lower() == ".pdf":
+                original = render_pdf_page(source_path, page_number - 1)
+            else:
+                original = load_image(source_path)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Preview could not be generated: {exc}") from exc
+        cache = inspection_dir / document["stored_filename"] / "preprocessing"
+        cache.mkdir(parents=True, exist_ok=True)
+        gray = cv2.cvtColor(original, cv2.COLOR_BGR2GRAY)
+        denoised = cv2.fastNlMeansDenoising(gray, h=10)
+        contrast = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(denoised)
+        threshold = cv2.adaptiveThreshold(
+            contrast, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+            cv2.THRESH_BINARY, 31, 11,
+        )
+        variants = {
+            "original": original,
+            "grayscale": cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR),
+            "denoise": cv2.cvt2 if False else cv2.cvtColor(denoised, cv2.COLOR_GRAY2BGR),
+            "contrast": cv2.cvtColor(contrast, cv2.COLOR_GRAY2BGR),
+            "adaptive_threshold": cv2.cvtColor(threshold, cv2.COLOR_GRAY2BGR),
+            "actual_ocr_input": preprocess_image(original, grayscale=True, denoise=True,
+                                                 contrast=True, threshold=False),
+        }
+        for name, image in variants.items():
+            cv2.imwrite(str(cache / f"{page_number}_{name}.png"), image)
+        height, width = original.shape[:2]
+        return {
+            "page_number": page_number,
+            "width": width,
+            "height": height,
+            "variants": [
+                {
+                    "name": name,
+                    "url": f"/api/v1/documents/{document_id}/preprocessing/{page_number}/image/{name}",
+                }
+                for name in variants
+            ],
+        }
+
+    @router.get("/documents/{document_id}/preprocessing/{page_number}/image/{name}")
+    def preprocessing_image(document_id: int, page_number: int, name: str) -> FileResponse:
+        if name not in {"original", "grayscale", "denoise", "contrast",
+                        "adaptive_threshold", "actual_ocr_input"}:
+            raise HTTPException(status_code=404, detail="Unknown preprocessing preview.")
+        document = get_document(document_id)
+        path = inspection_dir / document["stored_filename"] / "preprocessing" / f"{page_number}_{name}.png"
+        if not path.exists():
+            raise HTTPException(status_code=404, detail="Preprocessing preview unavailable.")
+        return FileResponse(path, media_type="image/png")
+
     @router.post("/documents/{document_id}/reprocess")
     def reprocess_document(document_id: int) -> dict[str, Any]:
         if busy(document_id):
@@ -257,7 +381,8 @@ def create_router(database: Database, upload_dir: Path, max_upload_bytes: int) -
             acquired = acquire_processing(document_id)
             if not acquired:
                 raise HTTPException(status_code=409, detail="Document is already being processed.")
-            result = process_document(path)
+            result = process_document(path, inspection_dir=inspection_dir,
+                                     inspection_key=document["stored_filename"])
             page_conf = [page.get("ocr_confidence") for page in result["pages"]]
             available_conf = [value for value in page_conf if value is not None]
             confidence = sum(available_conf) / len(available_conf) if available_conf else None
@@ -266,12 +391,19 @@ def create_router(database: Database, upload_dir: Path, max_upload_bytes: int) -
                 connection.execute(
                     """UPDATE documents SET document_type=?, page_count=?, processing_status=?,
                     processing_duration=?, ocr_confidence=?, original_text=?, original_extraction=COALESCE(original_extraction, ?),
-                    validation_result=?, processing_result=?, updated_timestamp=?, safe_error=NULL
+                    latest_extraction=?,
+                    validation_result=?, processing_result=?,
+                    original_line_items=COALESCE(original_line_items, ?),
+                    latest_line_items=?,
+                    updated_timestamp=?, safe_error=NULL
                     WHERE id=?""",
                     (result["classification"]["document_type"], result["metadata"]["page_count"],
                      result["validation"]["status"], result["metadata"]["overall_duration_seconds"], confidence,
                      result["combined_text"], json.dumps(result["extracted_fields"]),
-                     json.dumps(result["validation"]), json.dumps(result), now, document_id),
+                     json.dumps(result["extracted_fields"]),
+                     json.dumps(result["validation"]), json.dumps(result),
+                     json.dumps(result.get("line_items", {})),
+                     json.dumps(result.get("line_items", {})), now, document_id),
                 )
         except HTTPException:
             raise
@@ -293,6 +425,8 @@ def create_router(database: Database, upload_dir: Path, max_upload_bytes: int) -
             raise HTTPException(status_code=409, detail="Document is currently being processed.")
         document = get_document(document_id)
         effective = json_load(document["corrected_extraction"], None)
+        if effective is None:
+            effective = json_load(document["latest_extraction"], None)
         if effective is None:
             effective = json_load(document["original_extraction"], {})
         merged = dict(effective or {})
@@ -318,8 +452,10 @@ def create_router(database: Database, upload_dir: Path, max_upload_bytes: int) -
         with database.connect() as connection:
             connection.execute(
                 """UPDATE documents SET corrected_extraction=?, validation_result=?,
-                review_status=?, updated_timestamp=? WHERE id=?""",
-                (json.dumps(stored), json.dumps(validation), review_status, now, document_id),
+                corrected_line_items=?, review_status=?, updated_timestamp=? WHERE id=?""",
+                (json.dumps(stored), json.dumps(validation),
+                 json.dumps(request.line_items) if request.line_items is not None else None,
+                 review_status, now, document_id),
             )
         return detail(get_document(document_id))
 
@@ -341,7 +477,7 @@ def create_router(database: Database, upload_dir: Path, max_upload_bytes: int) -
         warnings = "\n".join(validation.get("warnings", [])).lower()
         if any(term in warnings for term in blocking_warnings):
             raise HTTPException(status_code=400, detail="Blocking validation warnings remain.")
-        if not document["corrected_extraction"] and not document["original_extraction"]:
+        if not document["corrected_extraction"] and not document["latest_extraction"] and not document["original_extraction"]:
             raise HTTPException(status_code=400, detail="Document has no extracted fields.")
         now = utc_now()
         with database.connect() as connection:
@@ -353,13 +489,23 @@ def create_router(database: Database, upload_dir: Path, max_upload_bytes: int) -
 
     def export_record(document: dict[str, Any]) -> dict[str, Any]:
         extracted = json_load(
-            document["corrected_extraction"] or document["original_extraction"], {}
+            document["corrected_extraction"] or document["latest_extraction"]
+            or document["original_extraction"], {}
+        )
+        line_items_value = json_load(
+            document["corrected_line_items"] or document["latest_line_items"]
+            or document["original_line_items"], []
+        )
+        effective_line_items = (
+            line_items_value.get("items", [])
+            if isinstance(line_items_value, dict) else line_items_value
         )
         return {
             "filename": document["original_filename"],
             "document_type": document["document_type"],
             "review_status": document["review_status"],
             "extracted_fields": extracted,
+            "line_items": effective_line_items,
         }
 
     @router.get("/documents/{document_id}/export")

@@ -157,6 +157,12 @@ The frontend API base is configured by `VITE_API_BASE_URL`.
 - Analytics: operational processing and review analytics.
 - Evaluation: actual synthetic benchmark report.
 
+## Advanced document inspection
+
+OCR-processed pages expose private exact OCR-input images, input dimensions and Tesseract bounding boxes through document-scoped API routes. Preprocessing previews can be generated on demand for original, grayscale, denoise, contrast, threshold and actual OCR-input representations.
+
+Invoice line items use conservative header and spatial-row heuristics. Extraction is not guaranteed for complex tables, merged cells or incomplete scans; automatic items remain separate from human corrections.
+
 ## API and human review
 
 The actual routes are documented in [docs/api-contract.md](docs/api-contract.md). Important review behavior:
@@ -195,6 +201,31 @@ Latest saved report:
 The processing-method breakdown is page-based; dataset size is document-based. The preprocessing subset showed identical CER/WER across tested original, grayscale, existing preprocessing and adaptive-threshold methods. These synthetic results are not production-grade guarantees.
 
 See [docs/evaluation.md](docs/evaluation.md).
+
+## Extended 50-document benchmark
+
+The separate extended benchmark contains 15 digital PDF invoices, 15 scanned invoices, 10 receipts, 5 general documents and 5 multipage/mixed documents. Generate and run it independently:
+
+```powershell
+.\.venv\Scripts\python.exe evaluation\generate_extended_dataset.py
+.\.venv\Scripts\python.exe backend/evaluate_extended.py
+```
+
+The report is saved to `evaluation/evaluation_extended_report.json` and is available from `/api/v1/evaluation/extended`. The original 12-document report is preserved unchanged.
+
+Latest audited extended run:
+
+- 50 documents, 50 successes, 0 failures.
+- Classification accuracy and macro F1: 1.0.
+- Audited field extraction accuracy: 90.99% using the report's correct/incorrect/missing/unexpected denominator.
+- Mean OCR confidence: 95.40%.
+- Mean/median/P95 processing duration from saved report: 2.1455 s / 0.0583 s / 5.6595 s.
+- Digital-PDF/mixed-multipage OCR CER: 0.0262 / 0.0503 after audited ground truth.
+- Rotated scan OCR WER: 0.0537.
+- Audited financial-validation precision/recall/F1: 1.0 / 1.0 / 1.0.
+- Audited line-item report: 65 expected rows, 55 predicted rows, 35 matched/exact, 30 missing and 20 unexpected.
+
+These are controlled synthetic results, not real-world production guarantees.
 
 ## Testing
 

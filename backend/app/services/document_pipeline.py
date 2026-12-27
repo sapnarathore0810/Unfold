@@ -16,8 +16,9 @@ from .image_processor import (
 )
 from .ocr_engine import OcrUnavailableError, recognize_image
 from .ocr_normalizer import normalize_structured_ocr_text
+from .line_items import extract_line_items, extract_ocr_line_items, extract_pdf_line_items
 from .pdf_processor import PdfProcessingError, process_pdf
-from .validator import validate_document
+from .validator import validate_document, validate_line_items
 
 
 def _json_safe(value: Any) -> Any:
@@ -38,6 +39,8 @@ def process_document(
     max_image_pixels: int = 24_000_000,
     tesseract_path: str | None = None,
     ocr_timeout_seconds: int = 30,
+    inspection_dir: str | Path | None = None,
+    inspection_key: str | None = None,
 ) -> dict[str, Any]:
     """Process a PDF or supported image into a structured, JSON-safe result."""
     started = time.perf_counter()
@@ -74,6 +77,14 @@ def process_document(
                         tesseract_path=tesseract_path,
                         timeout_seconds=ocr_timeout_seconds,
                     )
+                    if inspection_dir:
+                        cache_dir = Path(inspection_dir) / (inspection_key or path.stem)
+                        cache_dir.mkdir(parents=True, exist_ok=True)
+                        try:
+                            import cv2
+                            cv2.imwrite(str(cache_dir / f"ocr_page_{page_number}.png"), prepared)
+                        except Exception:
+                            pass
                     page_text = ocr["text"].strip() or direct_text
                     page_results.append({
                         "page_number": page_number,
@@ -83,6 +94,9 @@ def process_document(
                         "ocr_may_be_required": True,
                         "ocr_confidence": ocr["average_confidence"],
                         "bounding_boxes": ocr["bounding_boxes"],
+                        "ocr_image_width": ocr["image_width"],
+                        "ocr_image_height": ocr["image_height"],
+                        "coordinate_space": ocr["coordinate_space"],
                     })
                 except (OcrUnavailableError, ImageProcessingError) as exc:
                     ocr_warning.append(f"Page {page_number}: {exc}")
@@ -118,13 +132,27 @@ def process_document(
                 prepared, page_number=1, tesseract_path=tesseract_path,
                 timeout_seconds=ocr_timeout_seconds,
             )
+            if inspection_dir:
+                cache_dir = Path(inspection_dir) / (inspection_key or path.stem)
+                cache_dir.mkdir(parents=True, exist_ok=True)
+                try:
+                    import cv2
+                    cv2.imwrite(str(cache_dir / "ocr_page_1.png"), prepared)
+                except Exception:
+                    pass
             combined_text = ocr["text"].strip()
             ocr_confidence = ocr["average_confidence"]
             bounding_boxes = ocr["bounding_boxes"]
+            ocr_image_width = ocr["image_width"]
+            ocr_image_height = ocr["image_height"]
+            coordinate_space = ocr["coordinate_space"]
         except OcrUnavailableError as exc:
             combined_text = ""
             ocr_confidence = None
             bounding_boxes = []
+            ocr_image_width = None
+            ocr_image_height = None
+            coordinate_space = None
             ocr_warning = [f"Page 1: {exc}"]
         page_results = [{
             "page_number": 1,
@@ -134,6 +162,9 @@ def process_document(
             "ocr_may_be_required": True,
             "ocr_confidence": ocr_confidence,
             "bounding_boxes": bounding_boxes,
+            "ocr_image_width": ocr_image_width,
+            "ocr_image_height": ocr_image_height,
+            "coordinate_space": coordinate_space,
         }]
         pdf_result = {"page_count": 1}
         raw_combined_text = combined_text
@@ -153,7 +184,24 @@ def process_document(
 
     classification = classify_document(normalized_text)
     extracted = extract_document(classification["document_type"], normalized_text)
+    if classification["document_type"] == "Invoice":
+        if suffix == ".pdf":
+            line_items = extract_pdf_line_items(str(path))
+            if not line_items.get("items"):
+                line_items = extract_line_items(normalized_text, None, 1)
+        else:
+            ocr_boxes = page_results[0].get("bounding_boxes", []) if page_results else []
+            line_items = extract_ocr_line_items(ocr_boxes, 1)
+            if not line_items.get("items"):
+                line_items = extract_line_items(normalized_text, ocr_boxes, 1)
+    else:
+        line_items = {"items": [], "explanation": "Line-item extraction applies to invoices."}
     validation = validate_document(classification["document_type"], extracted)
+    if classification["document_type"] == "Invoice":
+        line_warnings = validate_line_items(line_items, extracted)
+        validation["warnings"].extend(line_warnings)
+        if line_warnings and validation["status"] == "processed":
+            validation["status"] = "needs_review"
     if normalization_warnings:
         validation["warnings"].extend(normalization_warnings)
         if validation["status"] == "processed":
@@ -178,6 +226,7 @@ def process_document(
         "pages": page_results,
         "classification": classification,
         "extracted_fields": extracted,
+        "line_items": line_items,
         "validation": validation,
     }
     return _json_safe(result)

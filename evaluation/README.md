@@ -27,3 +27,14 @@ The report is written to `evaluation/evaluation_report.json`. It does not use SQ
 - Lower CER/WER are better.
 
 The preprocessing comparison uses original, grayscale, existing normal preprocessing and adaptive thresholding on the same small scanned subset. It does not automatically change production preprocessing.
+
+## Extended 50-document benchmark
+
+Generate and run:
+
+```powershell
+.\.venv\Scripts\python.exe evaluation\generate_extended_dataset.py
+.\.venv\Scripts\python.exe backend/evaluate_extended.py
+```
+
+The separate report is `evaluation/evaluation_extended_report.json`. It contains 15 digital PDF invoices, 15 scanned invoices, 10 receipts, 5 general documents and 5 multipage/mixed documents. The original 12-document report remains unchanged.

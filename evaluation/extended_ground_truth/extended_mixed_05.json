@@ -1,0 +1,31 @@
+{
+  "document_id": "extended_mixed_05",
+  "filename": "extended_mixed_05.pdf",
+  "document_type": "Invoice",
+  "document_format": "pdf",
+  "processing_category": "multipage",
+  "condition": "mixed_multipage",
+  "expected_full_text": "TAX INVOICE\nInvoice Number: MIX-704\nVendor: Mixed Layout Company 4\nInvoice Date: 05.03.2026\nDescription Quantity Unit Price Amount\nPart Assembly 5 125.00 125.00\nSubtotal: INR 125.00\nTax: INR 22.50\nTotal: INR 147.50\nContinuation Sheet\nDescription Quantity Unit Price Amount\nAdd On Item 1 25.00 25.00",
+  "expected_structured_fields": {
+    "invoice_number": "MIX-704",
+    "vendor_name": "Mixed Layout Company 4",
+    "invoice_date": "05.03.2026",
+    "due_date": null,
+    "currency": null,
+    "subtotal": "125.00",
+    "tax_amount": "22.50",
+    "total_amount": "147.50"
+  },
+  "expected_line_items": [
+    {
+      "description": "Part Assembly",
+      "quantity": "5",
+      "unit_price": "125.00",
+      "amount": "125.00"
+    }
+  ],
+  "expected_validation": {
+    "applicable": true,
+    "financial_valid": true
+  }
+}

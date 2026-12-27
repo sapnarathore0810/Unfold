@@ -1,0 +1,37 @@
+{
+  "document_id": "extended_scanned_invoice_09",
+  "filename": "extended_scanned_invoice_09.png",
+  "document_type": "Invoice",
+  "document_format": "png",
+  "processing_category": "ocr",
+  "condition": "low_contrast",
+  "expected_full_text": "TAX INVOICE\nInvoice Number: EXT-108\nVendor: Atlas Components\nInvoice Date: 27/12/2026\nDue Date: 10/01/2027\nCurrency: INR\nDescription Quantity Unit Price Amount\nMulti Word Product 3 180.00 540.00\nService Item 2 90.00 180.00\nSubtotal: INR 720.00\nTax: INR 129.60\nTotal: INR 849.60",
+  "expected_structured_fields": {
+    "invoice_number": "EXT-108",
+    "vendor_name": "Atlas Components",
+    "invoice_date": "27/12/2026",
+    "due_date": "10/01/2027",
+    "currency": "INR",
+    "subtotal": "720.00",
+    "tax_amount": "129.60",
+    "total_amount": "849.60"
+  },
+  "expected_line_items": [
+    {
+      "description": "Multi Word Product",
+      "quantity": "3",
+      "unit_price": "180.00",
+      "amount": "540.00"
+    },
+    {
+      "description": "Service Item",
+      "quantity": "2",
+      "unit_price": "90.00",
+      "amount": "180.00"
+    }
+  ],
+  "expected_validation": {
+    "applicable": true,
+    "financial_valid": true
+  }
+}

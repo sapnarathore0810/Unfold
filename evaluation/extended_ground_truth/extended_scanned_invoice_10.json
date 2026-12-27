@@ -1,0 +1,37 @@
+{
+  "document_id": "extended_scanned_invoice_10",
+  "filename": "extended_scanned_invoice_10.png",
+  "document_type": "Invoice",
+  "document_format": "png",
+  "processing_category": "ocr",
+  "condition": "rotated",
+  "expected_full_text": "TAX INVOICE\nInvoice Number: EXT-109\nVendor: Greenfield Services\nInvoice Date: 2026-11-08\nDue Date: 2026-12-08\nCurrency: USD\nDescription Quantity Unit Price Amount\nMulti Word Product 1 190.00 190.00\nService Item 3 95.00 285.00\nSubtotal: USD 475.00\nTax: USD 85.50\nTotal: USD 560.50",
+  "expected_structured_fields": {
+    "invoice_number": "EXT-109",
+    "vendor_name": "Greenfield Services",
+    "invoice_date": "2026-11-08",
+    "due_date": "2026-12-08",
+    "currency": "USD",
+    "subtotal": "475.00",
+    "tax_amount": "85.50",
+    "total_amount": "560.50"
+  },
+  "expected_line_items": [
+    {
+      "description": "Multi Word Product",
+      "quantity": "1",
+      "unit_price": "190.00",
+      "amount": "190.00"
+    },
+    {
+      "description": "Service Item",
+      "quantity": "3",
+      "unit_price": "95.00",
+      "amount": "285.00"
+    }
+  ],
+  "expected_validation": {
+    "applicable": true,
+    "financial_valid": true
+  }
+}

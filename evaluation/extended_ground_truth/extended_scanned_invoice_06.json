@@ -1,0 +1,37 @@
+{
+  "document_id": "extended_scanned_invoice_06",
+  "filename": "extended_scanned_invoice_06.png",
+  "document_type": "Invoice",
+  "document_format": "png",
+  "processing_category": "ocr",
+  "condition": "clean",
+  "expected_full_text": "TAX INVOICE\nInvoice Number: EXT-105\nVendor: Cedar Office Supplies\nInvoice Date: 2026-11-08\nDue Date: 2026-12-08\nCurrency: USD\nDescription Quantity Unit Price Amount\nMulti Word Product 3 150.00 450.00\nService Item 3 75.00 225.00\nSubtotal: USD 675.00\nTax: USD 121.50\nTotal: USD 796.50",
+  "expected_structured_fields": {
+    "invoice_number": "EXT-105",
+    "vendor_name": "Cedar Office Supplies",
+    "invoice_date": "2026-11-08",
+    "due_date": "2026-12-08",
+    "currency": "USD",
+    "subtotal": "675.00",
+    "tax_amount": "121.50",
+    "total_amount": "796.50"
+  },
+  "expected_line_items": [
+    {
+      "description": "Multi Word Product",
+      "quantity": "3",
+      "unit_price": "150.00",
+      "amount": "450.00"
+    },
+    {
+      "description": "Service Item",
+      "quantity": "3",
+      "unit_price": "75.00",
+      "amount": "225.00"
+    }
+  ],
+  "expected_validation": {
+    "applicable": true,
+    "financial_valid": true
+  }
+}
